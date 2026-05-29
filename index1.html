@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ آکادمی طلایی نسخه حرفه‌ای ✨</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f6f0;--surface:rgba(255,255,255,0.7);--surface-hover:rgba(255,255,255,0.92);
+  --text:#2c2416;--text-sec:#5c4a2e;--gold:#c8960c;--gold-light:#e8b830;--gold-dark:#8b6508;
+  --danger:#c0392b;--success:#277c3e;--info:#2471a3;--warning:#f39c12;
+  --border:rgba(180,150,100,0.28);--shadow:0 8px 32px rgba(100,70,20,0.08);--blur:blur(18px);
+  --radius:20px;--radius-sm:12px;--trans:0.3s cubic-bezier(.4,0,.2,1);
+  --font:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  --glow:0 0 20px rgba(200,150,12,0.15);
+}
+.dark-mode{
+  --bg:#14100a;--surface:rgba(28,22,14,0.82);--surface-hover:rgba(38,30,20,0.95);
+  --text:#f0e6d8;--text-sec:#c4b69a;--gold:#e8b830;--gold-light:#f5d060;--gold-dark:#b8901a;
+  --border:rgba(180,140,80,0.22);--shadow:0 8px 40px rgba(0,0,0,0.45);--glow:0 0 30px rgba(232,184,48,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--trans),color var(--trans);
+  background-image:radial-gradient(ellipse at 15% 20%,rgba(200,150,12,0.045) 0%,transparent 50%),radial-gradient(ellipse at 85% 80%,rgba(100,50,150,0.04) 0%,transparent 50%);background-attachment:fixed}
+.glass{background:var(--surface);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);transition:all var(--trans)}
+.glass:hover{background:var(--surface-hover);box-shadow:var(--glow)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;border:none;cursor:pointer;font-family:var(--font);font-weight:600;font-size:0.9rem;transition:all var(--trans);white-space:nowrap;position:relative;overflow:hidden}
+.btn:active{transform:scale(0.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;box-shadow:0 4px 14px rgba(200,150,12,0.35)}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:#1a1410}
+.btn-sm{padding:6px 14px;font-size:0.8rem}
+.btn-lg{padding:14px 32px;font-size:1rem}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-info{background:var(--info);color:#fff}
+.hidden{display:none!important}
+.app-container{max-width:1250px;margin:0 auto;padding:16px;min-height:100vh;display:flex;flex-direction:column}
+.app-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 24px;margin-bottom:22px;position:sticky;top:16px;z-index:100;border:1px solid var(--border)}
+.logo{font-size:1.7rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.badge-pill{background:var(--gold);color:#1a1410;padding:5px 16px;border-radius:50px;font-size:0.78rem;font-weight:700;box-shadow:0 2px 8px rgba(200,150,12,0.25)}
+.notif-btn{position:relative;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--gold);padding:8px;border-radius:50%;transition:0.2s}
+.notif-btn:hover{background:rgba(200,150,12,0.1)}
+.notif-dot{position:absolute;top:6px;right:6px;width:11px;height:11px;background:#e74c3c;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(231,76,60,0.8)}70%{box-shadow:0 0 0 10px rgba(231,76,60,0)}}
+.notif-dd{position:absolute;top:calc(100% + 10px);left:0;min-width:340px;max-height:420px;overflow-y:auto;z-index:200;padding:0;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);backdrop-filter:var(--blur)}
+.notif-item{padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:0.2s}
+.notif-item:hover{background:rgba(200,150,12,0.08)}
+.notif-item.unread{background:rgba(200,150,12,0.12);border-right:4px solid var(--gold)}
+.notif-item small{color:var(--text-sec);font-size:0.72rem}
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;flex:1}
+.dash-card{padding:24px 20px;cursor:pointer;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
+.card-icon{font-size:2.6rem;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.15))}
+.dash-card h3{font-weight:700;font-size:1.05rem}
+.dash-card p{color:var(--text-sec);font-size:0.82rem;margin-top:4px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-content{width:100%;max-width:780px;max-height:88vh;overflow-y:auto;padding:28px;position:relative;animation:slideUp 0.35s cubic-bezier(.4,0,.2,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:sticky;top:0;float:left;background:var(--danger);color:#fff;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.2rem;z-index:5;display:flex;align-items:center;justify-content:center}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;margin-bottom:6px;font-weight:600;font-size:0.88rem;color:var(--text-sec)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);font-family:var(--font);font-size:0.95rem;transition:0.2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(200,150,12,0.15);background:var(--surface)}
+.question-block{border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;margin-bottom:14px;background:rgba(255,255,255,0.04)}
+.option-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.option-row input{flex:1;padding:10px 14px}
+.img-preview{max-width:200px;max-height:150px;border-radius:12px;margin:8px 0;border:1px solid var(--border)}
+.timer-display{font-size:1.35rem;font-weight:800;color:var(--gold);padding:8px 20px;border-radius:50px;background:var(--surface);border:2px solid var(--gold);letter-spacing:1px;font-variant-numeric:tabular-nums}
+.timer-warning{animation:blink 0.6s infinite;color:#e74c3c !important;border-color:#e74c3c !important}
+@keyframes blink{50%{opacity:0.2}}
+.progress-bar-c{background:rgba(200,150,12,0.15);border-radius:8px;height:10px;margin:10px 0;overflow:hidden}
+.progress-bar-f{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:8px;transition:width 0.6s ease}
+.leaderboard-t{width:100%;border-collapse:collapse}
+.leaderboard-t th,.leaderboard-t td{padding:14px 12px;border-bottom:1px solid var(--border);text-align:center}
+.leaderboard-t th{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-weight:700}
+.empty-state{text-align:center;padding:40px;color:var(--text-sec);font-size:1.05rem}
+.exam-fullpage{position:fixed;inset:0;z-index:500;background:var(--bg);padding:20px;display:flex;flex-direction:column}
+.exam-header-c{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:14px 24px}
+.exam-body{flex:1;display:flex;flex-direction:column;overflow-y:auto;padding:10px 0}
+.exam-question-card{background:var(--surface);backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.exam-question-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;background:linear-gradient(to bottom,var(--gold),var(--gold-light))}
+.exam-question-card label{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:8px 0;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);cursor:pointer;border:1px solid transparent;transition:all 0.2s}
+.exam-question-card label:hover{border-color:var(--gold);background:rgba(200,150,12,0.08)}
+.exam-question-card label:has(input:checked){border-color:var(--gold);background:rgba(200,150,12,0.12)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+input[type="radio"]{appearance:none;-webkit-appearance:none;width:1.25em;height:1.25em;border:2px solid var(--gold);border-radius:4px;background:rgba(255,255,255,0.1);vertical-align:middle;margin-left:0.5em;cursor:pointer;transition:0.2s;position:relative;flex-shrink:0}
+input[type="radio"]:checked{background:var(--gold);border-color:var(--gold-dark)}
+input[type="radio"]:checked::after{content:"✓";color:#fff;font-size:0.85em;font-weight:bold;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{background:var(--surface);backdrop-filter:var(--blur);border:1px solid var(--border);padding:14px 24px;border-radius:50px;box-shadow:var(--shadow);animation:toastIn 0.4s ease;pointer-events:auto;min-width:250px;text-align:center;font-weight:500}
+.toast.success{border-color:var(--success);background:rgba(39,124,62,0.15)}
+.toast.error{border-color:var(--danger);background:rgba(192,57,43,0.15)}
+.toast.info{border-color:var(--info);background:rgba(36,113,163,0.15)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.stat-card{padding:16px;text-align:center}
+.stat-value{font-size:1.8rem;font-weight:800;color:var(--gold)}
+.stat-label{color:var(--text-sec);font-size:0.8rem;margin-top:4px}
+.chat-container{display:flex;flex-direction:column;height:400px;max-height:70vh}
+.chat-messages{flex:1;overflow-y:auto;padding:10px;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);margin-bottom:10px}
+.chat-message{padding:8px 12px;margin:5px 0;border-radius:var(--radius-sm);max-width:80%}
+.msg-sent{background:var(--gold);color:#fff;margin-left:auto;text-align:right}
+.msg-received{background:rgba(200,150,12,0.2);margin-right:auto}
+.chat-input{display:flex;gap:10px}
+.chat-input input{flex:1;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface)}
+.chat-input button{padding:10px 15px;border-radius:var(--radius-sm);background:var(--gold);color:white;border:none;cursor:pointer}
+.file-manager{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.file-item{background:var(--surface);border-radius:var(--radius-sm);padding:10px;text-align:center;cursor:pointer;border:1px solid var(--border)}
+.file-item:hover{background:var(--surface-hover)}
+.file-item i{font-size:2rem;display:block;margin-bottom:5px}
+.security-log{max-height:400px;overflow-y:auto;margin-top:10px}
+.security-entry{padding:8px 12px;margin:5px 0;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);border-right:3px solid var(--gold)}
+.classroom-container{display:flex;flex-direction:column;height:600px}
+.video-feed{flex:1;background:rgba(0,0,0,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.controls{display:flex;justify-content:space-around;gap:10px}
+.control-btn{width:60px;height:60px;border-radius:50%;background:var(--gold);color:white;border:none;font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.feedback-item{background:var(--surface);border-radius:var(--radius-sm);padding:15px;margin:10px 0}
+.ai-typing{display:inline-block;width:40px;text-align:left}
+.ai-typing span{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin:0 2px;animation:bounce 1.4s infinite ease-in-out both}
+.ai-typing span:nth-child(1){animation-delay:-0.32s}
+.ai-typing span:nth-child(2){animation-delay:-0.16s}
+@keyframes bounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+@media(max-width:768px){
+  .dashboard-grid{grid-template-columns:1fr}
+  .app-header{padding:10px 14px;position:fixed;bottom:0;left:0;right:0;top:auto;margin:0;border-radius:var(--radius) var(--radius) 0 0;gap:6px}
+  .logo{display:none}
+  .modal-content{max-height:95vh;padding:18px}
+  .exam-header-c{flex-direction:column;gap:10px}
+  .toast-container{left:20px;right:20px;transform:none}
+  .toast{min-width:auto}
+  .notif-dd{min-width:260px;left:auto;right:0}
+}
+.fade-in{animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="app-container" id="appRoot">
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div id="authPage" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px">
+    <div class="glass" style="width:100%;max-width:480px;padding:36px 30px;text-align:center">
+      <h1 class="logo" style="font-size:2rem;margin-bottom:8px">🏛️ آکادمی طلایی</h1>
+      <p style="color:var(--text-sec);font-size:0.88rem;margin-bottom:24px">سامانه آموزش آنلاین</p>
+      <div style="display:flex;border-radius:50px;overflow:hidden;border:1px solid var(--border);margin:20px 0;background:rgba(255,255,255,0.04)">
+        <button id="tabLogin" style="flex:1;padding:12px;border:none;background:var(--gold);color:#fff;font-weight:700;transition:0.3s;font-family:var(--font)" onclick="switchAuthTab('login')">ورود</button>
+        <button id="tabRegister" style="flex:1;padding:12px;border:none;background:transparent;color:var(--text-sec);font-weight:700;transition:0.3s;font-family:var(--font)" onclick="switchAuthTab('register')">ثبت‌نام</button>
+      </div>
+      <form id="authForm" onsubmit="return handleAuth(event)">
+        <div class="form-group"><label>👤 نام کاربری</label><input type="text" id="authUsername" required autocomplete="off"></div>
+        <div class="form-group"><label>🔒 رمز عبور</label><input type="password" id="authPassword" required></div>
+        <div class="form-group" id="roleGroup" style="display:none"><label>🎭 نقش</label><select id="authRole" onchange="onRoleChange()"><option value="student">👨‍🎓 دانش‌آموز</option><option value="teacher">👨‍🏫 معلم</option></select></div>
+        <div class="form-group" id="teacherCodeGroup" style="display:none"><label>🔑 کد معلم (۶ رقمی)</label><input type="text" id="authTeacherCode" placeholder="کد معلم خود را وارد کنید" maxlength="8"></div>
+        <div id="generatedCodeBox" style="display:none;background:linear-gradient(135deg,var(--gold),var(--gold-light));padding:14px;border-radius:var(--radius-sm);margin:12px 0;color:#fff">
+          <div style="font-size:0.85rem;margin-bottom:6px">🔑 کد معلم شما:</div>
+          <div id="generatedCode" style="font-size:1.5rem;font-weight:900;letter-spacing:4px">------</div>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;margin-top:8px" id="authSubmitBtn">🚪 ورود</button>
+      </form>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--text-sec)" id="authHint">حساب ندارید؟ به تب ثبت‌نام بروید.</p>
+      <p style="margin-top:12px;font-size:0.75rem;color:var(--text-sec);opacity:0.7">معلم پیش‌فرض: teacher1 / 1234</p>
+      <p style="margin-top:20px;font-size:0.75rem;color:var(--text-sec);opacity:0.8">تمامی حقوق متعلق به آکادمی طلایی می‌باشد</p>
+    </div>
+  </div>
+
+  <div id="teacherDashboard" class="hidden">
+    <header class="app-header glass">
+      <span class="logo">🏛️ آکادمی طلایی</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="badge-pill" id="teacherCodeDisplay">کد: ---</span>
+        <span style="font-size:0.9rem">🎓 پنل معلم</span>
+        <div style="position:relative">
+          <button class="notif-btn" onclick="toggleNotif('teacher')">🔔<span class="notif-dot hidden" id="notifDotT"></span></button>
+          <div class="notif-dd hidden" id="notifDD_T"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()">🌓</button>
+        <button class="btn btn-info btn-sm" onclick="openProfile()">👤</button>
+        <button class="btn btn-danger btn-sm" onclick="doLogout()">خروج</button>
+      </div>
+    </header>
+    <div class="dashboard-grid" id="teacherGrid"></div>
+  </div>
+
+  <div id="studentDashboard" class="hidden">
+    <header class="app-header glass">
+      <span class="logo">🏛️ آکادمی طلایی</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:0.9rem">📚 پنل دانش‌آموز</span>
+        <span style="color:var(--gold);font-weight:700">🪙 <span id="studentCoins">0</span></span>
+        <div style="position:relative">
+          <button class="notif-btn" onclick="toggleNotif('student')">🔔<span class="notif-dot hidden" id="notifDotS"></span></button>
+          <div class="notif-dd hidden" id="notifDD_S"></div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="toggleTheme()">🌓</button>
+        <button class="btn btn-info btn-sm" onclick="openProfile()">👤</button>
+        <button class="btn btn-danger btn-sm" onclick="doLogout()">خروج</button>
+      </div>
+    </header>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-bottom:18px">
+      <div class="glass stat-card"><div class="stat-value" id="statExams">0</div><div class="stat-label">آزمون</div></div>
+      <div class="glass stat-card"><div class="stat-value" id="statAvg">0</div><div class="stat-label">میانگین</div></div>
+      <div class="glass stat-card"><div class="stat-value" id="statBadges">0</div><div class="stat-label">نشان</div></div>
+      <div class="glass stat-card"><div class="stat-value" id="statAssignments">0</div><div class="stat-label">تکلیف</div></div>
+    </div>
+    <div class="dashboard-grid" id="studentGrid"></div>
+  </div>
+
+  <div id="modalContainer" class="hidden modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content glass" id="modalContent" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="examFullPage" class="exam-fullpage hidden"></div>
+</div>
+
+<script>
+// ===== AI CONFIG =====
+var AI_API_KEY = 'sk-r1SBGwCGapE2ryQpj5w1PXXQjAFJehBdo7xPpp9ponGpthiH';
+var AI_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+var AI_MODEL = 'google/gemma-3-12b-it:free';
+
+// ===== DATA =====
+var LS={g:function(k,d){try{return JSON.parse(localStorage.getItem('ga_'+k))||d}catch(e){return d}},s:function(k,v){localStorage.setItem('ga_'+k,JSON.stringify(v))}};
+var getUsers=function(){return LS.g('users',[])};
+var getExams=function(){return LS.g('exams',[])};
+var getAssignments=function(){return LS.g('asg',[])};
+var getResults=function(){return LS.g('results',[])};
+var getAssignmentSubs=function(){return LS.g('asgsubs',[])};
+var getNotifications=function(){return LS.g('notifs',[])};
+var getBadges=function(){return LS.g('badges',[])};
+var getFiles=function(){return LS.g('files',[])};
+var getChats=function(){return LS.g('chats',[])};
+var getPolls=function(){return LS.g('polls',[])};
+var getSecurityLogs=function(){return LS.g('seclogs',[])};
+var getFeedbacks=function(){return LS.g('feedbacks',[])};
+var getCertificates=function(){return LS.g('certs',[])};
+var getChallenges=function(){return LS.g('challenges',[])};
+var getCompletedChallenges=function(){return LS.g('completedch',[])};
+var getAiAnalytics=function(){return LS.g('aianalytics',{})};
+
+var saveUsers=function(u){LS.s('users',u)};
+var saveExams=function(e){LS.s('exams',e)};
+var saveAssignments=function(a){LS.s('asg',a)};
+var saveResults=function(r){LS.s('results',r)};
+var saveAssignmentSubs=function(s){LS.s('asgsubs',s)};
+var saveNotifications=function(n){LS.s('notifs',n)};
+var saveBadges=function(b){LS.s('badges',b)};
+var saveFiles=function(f){LS.s('files',f)};
+var saveChats=function(c){LS.s('chats',c)};
+var savePolls=function(p){LS.s('polls',p)};
+var saveSecurityLogs=function(l){LS.s('seclogs',l)};
+var saveFeedbacks=function(f){LS.s('feedbacks',f)};
+var saveCertificates=function(c){LS.s('certs',c)};
+var saveChallenges=function(c){LS.s('challenges',c)};
+var saveCompletedChallenges=function(c){LS.s('completedch',c)};
+var saveAiAnalytics=function(a){LS.s('aianalytics',a)};
+
+var currentUser=LS.g('currentUser',null);
+var authMode='login';
+var examTimer=null;
+var examState=null;
+
+// ===== UTILS =====
+function generateCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';var r='';for(var i=0;i<6;i++){r+=c[Math.floor(Math.random()*c.length)]}return r}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function now(){return new Date().toISOString()}
+function formatDate(iso){if(!iso)return'---';try{return new Date(iso).toLocaleDateString('fa-IR',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return iso}}
+function toast(msg,type){type=type||'info';var c=document.getElementById('toastContainer');var t=document.createElement('div');t.className='toast '+type;t.textContent=msg;c.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){if(t.parentNode)t.remove()},300)},3500)}
+function addNotif(userId,text){var n=getNotifications();n.push({id:uid(),userId:userId,text:text,read:false,time:now()});saveNotifications(n);updateNotifDot()}
+function logSecurity(userId,action,details){var l=getSecurityLogs();l.push({id:uid(),userId:userId,action:action,details:details,timestamp:now()});saveSecurityLogs(l)}
+function getUnreadCount(userId){return getNotifications().filter(function(n){return n.userId===userId&&!n.read}).length}
+function updateNotifDot(){if(!currentUser)return;var c=getUnreadCount(currentUser.id);var dt=document.getElementById('notifDotT');if(dt)dt.classList.toggle('hidden',c===0);var ds=document.getElementById('notifDotS');if(ds)ds.classList.toggle('hidden',c===0)}
+
+function toggleNotif(role){
+  var dd=role==='teacher'?document.getElementById('notifDD_T'):document.getElementById('notifDD_S');
+  if(!dd)return;
+  if(dd.classList.contains('hidden')){
+    var notifs=getNotifications().filter(function(n){return n.userId===currentUser.id}).sort(function(a,b){return b.time.localeCompare(a.time)});
+    dd.innerHTML='';
+    if(notifs.length===0){dd.innerHTML='<div class="notif-item">هیچ اعلانی نیست 📭</div>'}
+    else{notifs.forEach(function(n){var d=document.createElement('div');d.className='notif-item'+(n.read?'':' unread');d.innerHTML='<div>'+n.text+'</div><small>'+formatDate(n.time)+'</small>';d.onclick=function(){markNotifRead(n.id,role)};dd.appendChild(d)})}
+    dd.classList.remove('hidden');
+  }else{
+    dd.classList.add('hidden');
+    var dd2=role==='teacher'?document.getElementById('notifDD_S'):document.getElementById('notifDD_T');
+    if(dd2)dd2.classList.add('hidden');
+  }
+}
+function markNotifRead(nid,role){var n=getNotifications();var x=n.find(function(i){return i.id===nid});if(x){x.read=true;saveNotifications(n);updateNotifDot();toggleNotif(role)}}
+function toggleTheme(){document.body.classList.toggle('dark-mode');LS.s('theme',document.body.classList.contains('dark-mode')?'dark':'light')}
+function loadTheme(){if(LS.g('theme','light')==='dark')document.body.classList.add('dark-mode')}
+
+// ===== AUTH =====
+function switchAuthTab(mode){
+  authMode=mode;
+  var tl=document.getElementById('tabLogin');
+  var tr=document.getElementById('tabRegister');
+  tl.style.background=mode==='login'?'var(--gold)':'transparent';
+  tl.style.color=mode==='login'?'#fff':'var(--text-sec)';
+  tr.style.background=mode==='register'?'var(--gold)':'transparent';
+  tr.style.color=mode==='register'?'#fff':'var(--text-sec)';
+  document.getElementById('roleGroup').style.display=mode==='login'?'none':'block';
+  document.getElementById('teacherCodeGroup').style.display='none';
+  document.getElementById('generatedCodeBox').style.display='none';
+  document.getElementById('authSubmitBtn').innerHTML=mode==='login'?'🚪 ورود':'✨ ثبت‌نام';
+  document.getElementById('authHint').textContent=mode==='login'?'حساب ندارید؟ به تب ثبت‌نام بروید.':'حساب دارید؟ به تب ورود بروید.';
+  if(mode==='register')onRoleChange();
+}
+function onRoleChange(){
+  var r=document.getElementById('authRole').value;
+  document.getElementById('teacherCodeGroup').style.display=r==='student'?'block':'none';
+  document.getElementById('generatedCodeBox').style.display=r==='teacher'?'block':'none';
+  if(r==='teacher'){document.getElementById('generatedCode').textContent=generateCode()}
+}
+function handleAuth(e){
+  e.preventDefault();
+  var username=document.getElementById('authUsername').value.trim();
+  var password=document.getElementById('authPassword').value;
+  if(!username||!password){toast('نام کاربری و رمز عبور الزامی است','error');return false}
+  var users=getUsers();
+  if(authMode==='register'){
+    var role=document.getElementById('authRole').value;
+    if(users.find(function(u){return u.username.toLowerCase()===username.toLowerCase()})){toast('نام کاربری تکراری است','error');return false}
+    var tc=null;
+    if(role==='teacher'){tc=generateCode();while(users.find(function(u){return u.teacherCode===tc}))tc=generateCode()}
+    else{
+      tc=document.getElementById('authTeacherCode').value.trim().toUpperCase();
+      if(!tc){toast('کد معلم را وارد کنید','error');return false}
+      if(!users.find(function(u){return u.role==='teacher'&&u.teacherCode===tc})){toast('کد معلم نامعتبر است','error');return false}
+    }
+    var nu={id:uid(),username:username,password:password,role:role,teacherCode:tc,createdAt:now(),coins:role==='student'?50:0,avatar:null,securityLevel:'basic',avgRating:0};
+    users.push(nu);saveUsers(users);
+    currentUser=nu;LS.s('currentUser',nu);
+    addNotif(nu.id,role==='teacher'?'🎉 کد معلم شما: '+tc+' 🔑':'🎉 ثبت‌نام موفق! ۵۰ سکه هدیه 🪙');
+    logSecurity(nu.id,'registered',{role:role});
+    setTimeout(function(){navigate()},800);
+  }else{
+    var user=users.find(function(u){return u.username===username&&u.password===password});
+    if(!user){logSecurity(null,'failed_login',{username:username});toast('نام کاربری یا رمز عبور اشتباه است','error');return false}
+    currentUser=user;LS.s('currentUser',user);
+    addNotif(user.id,'👋 خوش آمدید '+user.username+'!');
+    logSecurity(user.id,'login',{role:user.role});
+    setTimeout(function(){navigate()},400);
+  }
+  return false;
+}
+
+// ===== NAVIGATION =====
+function navigate(){
+  document.getElementById('authPage').classList.add('hidden');
+  closeModal();
+  hideExam();
+  if(currentUser.role==='teacher'){
+    document.getElementById('teacherDashboard').classList.remove('hidden');
+    document.getElementById('studentDashboard').classList.add('hidden');
+    document.getElementById('teacherCodeDisplay').textContent='🔑 '+currentUser.teacherCode;
+    renderTeacherDash();
+  }else{
+    document.getElementById('studentDashboard').classList.remove('hidden');
+    document.getElementById('teacherDashboard').classList.add('hidden');
+    renderStudentDash();
+  }
+  updateNotifDot();
+  toast('خوش آمدید '+currentUser.username+' 👋','success');
+}
+function doLogout(){
+  if(examTimer){clearInterval(examTimer);examTimer=null}
+  logSecurity(currentUser?currentUser.id:null,'logout',{});
+  currentUser=null;LS.s('currentUser',null);
+  hideExam();showAuthPage();
+  toast('با موفقیت خارج شدید','info');
+}
+function showAuthPage(){
+  document.getElementById('authPage').classList.remove('hidden');
+  document.getElementById('teacherDashboard').classList.add('hidden');
+  document.getElementById('studentDashboard').classList.add('hidden');
+  closeModal();
+}
+function openModal(html){document.getElementById('modalBody').innerHTML=html;document.getElementById('modalContainer').classList.remove('hidden')}
+function closeModal(){document.getElementById('modalContainer').classList.add('hidden')}
+
+// ===== PROFILE =====
+function openProfile(){
+  var html='<h2>👤 پروفایل '+currentUser.username+'</h2>';
+  html+='<div class="form-group"><label>تصویر</label><input type="file" id="avatarUpload" accept="image/*" onchange="previewAvatar()"><img id="avatarPreview" src="'+(currentUser.avatar||'')+'" style="max-width:130px;border-radius:50%;margin-top:10px;display:'+((currentUser.avatar)?'block':'none')+';border:2px solid var(--gold);object-fit:cover"></div>';
+  html+='<div class="form-group"><label>نام کاربری</label><input type="text" id="profUser" value="'+currentUser.username+'"></div>';
+  html+='<div class="form-group"><label>رمز عبور جدید</label><input type="password" id="profPass" placeholder="خالی بگذارید اگر تغییر نمی‌کند"></div>';
+  html+='<button class="btn btn-gold" onclick="saveProfile()">💾 ذخیره</button>';
+  if(currentUser.role==='student')html+='<div style="margin-top:18px;padding:16px;background:rgba(200,150,12,0.1);border-radius:var(--radius-sm);text-align:center"><span style="font-size:1.5rem">🪙</span> <strong>'+(currentUser.coins||0)+'</strong> سکه</div>';
+  openModal(html);
+}
+function previewAvatar(){var f=document.getElementById('avatarUpload').files[0];if(f){var r=new FileReader();r.onload=function(e){document.getElementById('avatarPreview').src=e.target.result;document.getElementById('avatarPreview').style.display='block'};r.readAsDataURL(f)}}
+function saveProfile(){
+  var users=getUsers();var idx=users.findIndex(function(u){return u.id===currentUser.id});
+  var nu=document.getElementById('profUser').value.trim();
+  if(!nu){toast('نام کاربری نمی‌تواند خالی باشد','error');return}
+  if(nu!==currentUser.username&&users.find(function(u){return u.username===nu})){toast('این نام کاربری قبلاً وجود دارد','error');return}
+  users[idx].username=nu;
+  var np=document.getElementById('profPass').value.trim();
+  if(np)users[idx].password=np;
+  users[idx].avatar=document.getElementById('avatarPreview').src||null;
+  saveUsers(users);currentUser=users[idx];LS.s('currentUser',currentUser);
+  closeModal();toast('پروفایل به‌روز شد ✅');navigate();
+}
+
+// ===== TEACHER DASHBOARD =====
+function renderTeacherDash(){
+  var cards=[
+    {icon:'👥',title:'دانش‌آموزان من',desc:'مدیریت و مشاهده',action:'viewStudents'},
+    {icon:'📝',title:'ایجاد آزمون',desc:'ساخت آزمون جدید',action:'createExam'},
+    {icon:'📋',title:'آزمون‌های من',desc:'ویرایش و حذف',action:'viewExams'},
+    {icon:'✍️',title:'نمره‌دهی تشریحی',desc:'تصحیح پاسخ‌ها',action:'gradeEssays'},
+    {icon:'📄',title:'ایجاد تکلیف',desc:'تعریف تکالیف',action:'createAssignment'},
+    {icon:'📊',title:'نمره‌دهی تکالیف',desc:'مشاهده و نمره‌دهی',action:'gradeAssignments'},
+    {icon:'🏆',title:'جدول امتیازات',desc:'رتبه‌بندی',action:'leaderboard'},
+    {icon:'📣',title:'ارسال اعلان',desc:'پیام به دانش‌آموزان',action:'sendNotification'},
+    {icon:'💬',title:'سیستم چت',desc:'ارتباط مستقیم',action:'chatSystem'},
+    {icon:'📁',title:'فایل‌های درسی',desc:'آپلود و مدیریت',action:'fileManager'},
+    {icon:'📊',title:'نظرسنجی‌ها',desc:'ایجاد نظرسنجی',action:'polls'},
+    {icon:'📈',title:'گزارش‌گیری',desc:'گزارش عملکرد',action:'reports'},
+    {icon:'🎯',title:'چالش‌ها',desc:'چالش‌های روزانه',action:'challenges'},
+    {icon:'🎓',title:'گواهینامه',desc:'تولید گواهینامه',action:'certificates'},
+    {icon:'🔒',title:'لاگ امنیتی',desc:'فعالیت‌های سیستم',action:'securityLog'},
+    {icon:'📺',title:'کلاس مجازی',desc:'کلاس آنلاین',action:'virtualClassroom'},
+    {icon:'🤖',title:'تحلیل هوشمند',desc:'تحلیل یادگیری',action:'aiAnalysis'},
+    {icon:'💬',title:'بازخورد',desc:'نظرات دانش‌آموزان',action:'feedbacks'}
+  ];
+  var g=document.getElementById('teacherGrid');
+  g.innerHTML='';
+  cards.forEach(function(card){
+    var d=document.createElement('div');
+    d.className='dash-card glass fade-in';
+    d.innerHTML='<span class="card-icon">'+card.icon+'</span><div><h3>'+card.title+'</h3><p>'+card.desc+'</p></div>';
+    d.setAttribute('onclick','teacherAction(\''+card.action+'\')');
+    g.appendChild(d);
+  });
+}
+
+function teacherAction(action){
+  var actions={
+    viewStudents:modalStudents,
+    createExam:openCreateExam,
+    viewExams:modalExams,
+    gradeEssays:modalGradeEssays,
+    createAssignment:modalCreateAssignment,
+    gradeAssignments:modalGradeAssignments,
+    leaderboard:modalLeaderboard,
+    sendNotification:modalSendNotification,
+    chatSystem:modalChatSystem,
+    fileManager:modalFileManager,
+    polls:modalPolls,
+    reports:modalReports,
+    challenges:modalChallenges,
+    certificates:modalCertificates,
+    securityLog:modalSecurityLog,
+    virtualClassroom:modalVirtualClassroom,
+    aiAnalysis:modalAiAnalysis,
+    feedbacks:modalFeedbacks
+  };
+  if(actions[action])actions[action]();
+  else toast('بخش '+action+' در دسترس نیست','error');
+}
+
+function myStudents(){return getUsers().filter(function(u){return u.role==='student'&&u.teacherCode===currentUser.teacherCode})}
+
+// ===== TEACHER MODALS =====
+function modalStudents(){
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">👥 دانش‌آموزان من</h2>';
+  html+='<div class="form-group"><input placeholder="🔍 جستجو..." id="stuSearch" onkeyup="filterStudents()"></div><div id="stuTable">';
+  if(st.length===0){html+='<p class="empty-state">هنوز دانش‌آموزی ثبت‌نام نکرده 💤</p>'}
+  else{
+    html+='<table class="leaderboard-t"><thead><tr><th>👤 نام</th><th>📅 ثبت‌نام</th><th>🪙 سکه</th><th>رتبه</th></tr></thead><tbody id="stuTBody">';
+    st.forEach(function(s){html+='<tr><td>'+s.username+'</td><td>'+formatDate(s.createdAt)+'</td><td>🪙 '+(s.coins||0)+'</td><td>'+(s.avgRating?Math.round(s.avgRating):'---')+'/5</td></tr>'});
+    html+='</tbody></table>';
+  }
+  html+='</div><div style="margin-top:14px;padding:12px;background:var(--gold);color:#fff;border-radius:var(--radius-sm);text-align:center">🔑 کد معلم: <strong>'+currentUser.teacherCode+'</strong></div>';
+  openModal(html);
+}
+function filterStudents(){
+  var q=(document.getElementById('stuSearch')?document.getElementById('stuSearch').value:'').toLowerCase();
+  var f=myStudents().filter(function(s){return s.username.toLowerCase().indexOf(q)!==-1});
+  var tb=document.getElementById('stuTBody');
+  if(tb){
+    if(f.length===0)tb.innerHTML='<tr><td colspan="4" class="empty-state">یافت نشد</td></tr>';
+    else{var h='';f.forEach(function(s){h+='<tr><td>'+s.username+'</td><td>'+formatDate(s.createdAt)+'</td><td>🪙 '+(s.coins||0)+'</td><td>'+(s.avgRating?Math.round(s.avgRating):'---')+'/5</td></tr>'});tb.innerHTML=h}
+  }
+}
+
+function openCreateExam(editExam){
+  var st=myStudents();
+  var isEdit=!!editExam;
+  var exam=editExam||null;
+  var html='<h2 style="margin-bottom:14px">'+(isEdit?'✏️ ویرایش آزمون':'📝 ایجاد آزمون جدید')+'</h2>';
+  html+='<input type="hidden" id="editExamId" value="'+(isEdit?exam.id:'')+'">';
+  html+='<div class="form-group"><label>عنوان</label><input type="text" id="eTitle" value="'+(isEdit?exam.title:'')+'"></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="form-group"><label>🕐 شروع</label><input type="datetime-local" id="eStart" value="'+(isEdit?exam.startTime.slice(0,16):'')+'"></div><div class="form-group"><label>⏳ پایان</label><input type="datetime-local" id="eEnd" value="'+(isEdit?exam.endTime.slice(0,16):'')+'"></div></div>';
+  html+='<div class="form-group"><label>⏱ مدت (دقیقه)</label><input type="number" id="eDur" value="'+(isEdit?exam.duration:30)+'" min="1"></div>';
+  html+='<div class="form-group"><label>👥 گیرندگان</label><div style="max-height:140px;overflow-y:auto;padding:8px;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);border:1px solid var(--border)">';
+  if(st.length===0)html+='<p style="color:var(--text-sec);font-size:0.85rem">دانش‌آموزی نیست</p>';
+  else st.forEach(function(s){html+='<label style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" value="'+s.id+'" class="eStu" '+((isEdit&&exam.studentIds.indexOf(s.id)!==-1)?'checked':'')+'> '+s.username+'</label>'});
+  html+='</div></div>';
+  html+='<div id="qContainer" style="margin-top:16px"><h3 style="margin-bottom:8px">📝 سوالات</h3></div>';
+  html+='<button type="button" class="btn btn-outline btn-sm" onclick="addQuestionBlock()" style="margin:10px 0">➕ افزودن سوال</button><br>';
+  html+='<button type="button" class="btn btn-gold btn-lg" onclick="saveExam('+(isEdit?1:0)+')">💾 '+(isEdit?'ذخیره تغییرات':'ذخیره آزمون')+'</button>';
+  openModal(html);
+  if(isEdit&&exam.questions){exam.questions.forEach(function(q){addQuestionBlock(q)})}
+  else setTimeout(function(){addQuestionBlock()},100);
+}
+
+function addQuestionBlock(qd){
+  var container=document.getElementById('qContainer');
+  if(!container)return;
+  var idx=container.querySelectorAll('.question-block').length+1;
+  var block=document.createElement('div');
+  block.className='question-block';
+  var txt=qd?qd.text:'';
+  var type=qd?qd.type:'mcq';
+  var sc=qd?qd.score:2;
+  var img=qd?(qd.image||''):'';
+  var ans=qd?qd.answer:'';
+  var opts='';
+  if(qd&&qd.options){
+    qd.options.forEach(function(o){opts+='<div class="option-row"><input type="text" class="opt-in" value="'+o+'"><button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">✕</button></div>'});
+  }else{opts='<div class="option-row"><input type="text" class="opt-in" placeholder="گزینه ۱"></div><div class="option-row"><input type="text" class="opt-in" placeholder="گزینه ۲"></div>'}
+  var tfName='tf_'+Date.now()+'_'+Math.random().toString(36).slice(2,5);
+  block.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong style="color:var(--gold)">سوال '+idx+'</strong><button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.parentElement.remove()">حذف</button></div>';
+  block.innerHTML+='<div class="form-group"><label>متن سوال</label><textarea class="qTxt" rows="2">'+txt+'</textarea></div>';
+  block.innerHTML+='<div class="form-group"><label>نوع</label><select class="qType" onchange="onQTypeChange(this)"><option value="mcq"'+(type==='mcq'?' selected':'')+'>🔘 چندگزینه‌ای</option><option value="truefalse"'+(type==='truefalse'?' selected':'')+'>✅❌ درست/غلط</option><option value="essay"'+(type==='essay'?' selected':'')+'>📝 تشریحی</option><option value="fill"'+(type==='fill'?' selected':'')+'>📖 جای‌خالی</option></select></div>';
+  block.innerHTML+='<div class="qOpts" style="display:'+((type==='mcq')?'block':'none')+'"><label style="font-weight:600;font-size:0.85rem;margin-bottom:6px;display:block">گزینه‌ها</label><div class="optsList">'+opts+'</div><button type="button" class="btn btn-sm btn-outline" onclick="addOption(this)">➕ گزینه</button></div>';
+  block.innerHTML+='<div class="qTF" style="display:'+((type==='truefalse')?'block':'none')+'"><label>پاسخ:</label><label style="margin-left:16px"><input type="radio" name="'+tfName+'" value="درست"'+(ans==='درست'?' checked':'')+'> درست</label><label><input type="radio" name="'+tfName+'" value="غلط"'+(ans==='غلط'?' checked':'')+'> غلط</label></div>';
+  block.innerHTML+='<div class="qAns" style="display:'+((type==='essay'||type==='truefalse')?'none':'block')+'"><label>پاسخ صحیح</label><input type="text" class="qAnsIn" value="'+ans+'"></div>';
+  block.innerHTML+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="form-group"><label>نمره</label><input type="number" class="qSc" value="'+sc+'" step="0.5" min="0.5"></div><div class="form-group"><label>تصویر</label><input type="file" class="qImg" accept="image/*" onchange="previewQImg(this)"><img class="qPrev img-preview" style="display:'+(img?'block':'none')+'" src="'+img+'"><input type="hidden" class="qImgData" value="'+img+'"></div></div>';
+  container.appendChild(block);
+  onQTypeChange(block.querySelector('.qType'));
+}
+
+function onQTypeChange(sel){
+  var b=sel.closest('.question-block');
+  var t=sel.value;
+  b.querySelector('.qOpts').style.display=t==='mcq'?'block':'none';
+  b.querySelector('.qTF').style.display=t==='truefalse'?'block':'none';
+  var ag=b.querySelector('.qAns');
+  ag.style.display=(t==='essay'||t==='truefalse')?'none':'block';
+}
+function addOption(btn){
+  var list=btn.closest('.qOpts').querySelector('.optsList');
+  var r=document.createElement('div');r.className='option-row';
+  r.innerHTML='<input type="text" class="opt-in" placeholder="گزینه جدید"><button type="button" class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">✕</button>';
+  list.appendChild(r);
+}
+function previewQImg(inp){
+  var b=inp.closest('.question-block');
+  var prev=b.querySelector('.qPrev');
+  var hid=b.querySelector('.qImgData');
+  if(inp.files[0]){var r=new FileReader();r.onload=function(e){prev.src=e.target.result;prev.style.display='block';hid.value=e.target.result};r.readAsDataURL(inp.files[0])}
+}
+
+function saveExam(isEdit){
+  var title=document.getElementById('eTitle').value.trim();
+  var start=document.getElementById('eStart').value;
+  var end=document.getElementById('eEnd').value;
+  var dur=parseInt(document.getElementById('eDur').value)||30;
+  if(!title||!start||!end){toast('عنوان و زمان الزامی است','error');return}
+  var blocks=document.querySelectorAll('#qContainer .question-block');
+  if(blocks.length===0){toast('حداقل یک سوال اضافه کنید','error');return}
+  var questions=[];
+  var ok=true;
+  for(var i=0;i<blocks.length;i++){
+    var b=blocks[i];
+    var text=b.querySelector('.qTxt').value.trim();
+    if(!text){toast('سوال '+(i+1)+' خالی است','error');ok=false;continue}
+    var type=b.querySelector('.qType').value;
+    var score=parseFloat(b.querySelector('.qSc').value)||2;
+    var image=b.querySelector('.qImgData').value;
+    var correctAns='';
+    if(type==='truefalse'){var rd=b.querySelector('input[type="radio"]:checked');correctAns=rd?rd.value:'درست'}
+    else if(type!=='essay'){correctAns=b.querySelector('.qAnsIn').value.trim()}
+    var opts=[];
+    if(type==='mcq'){var oi=b.querySelectorAll('.opt-in');for(var j=0;j<oi.length;j++){if(oi[j].value.trim())opts.push(oi[j].value.trim())}}
+    if(type==='mcq'&&opts.length<2){toast('سوال '+(i+1)+' باید حداقل ۲ گزینه داشته باشد','error');ok=false}
+    questions.push({id:uid(),text:text,type:type,options:opts,answer:correctAns,score:score,image:image||null});
+  }
+  if(!ok||questions.length===0){toast('سوالات را کامل کنید','error');return}
+  var exams=getExams();
+  if(isEdit){
+    var eid=document.getElementById('editExamId').value;
+    var idx=exams.findIndex(function(e){return e.id===eid});
+    var sids=[];
+    var cbs=document.querySelectorAll('.eStu:checked');
+    for(var k=0;k<cbs.length;k++)sids.push(cbs[k].value);
+    exams[idx]={...exams[idx],title:title,startTime:new Date(start).toISOString(),endTime:new Date(end).toISOString(),duration:dur,studentIds:sids,questions:questions,updatedAt:now()};
+    saveExams(exams);toast('✅ آزمون ویرایش شد','success');
+  }else{
+    var sids=[];
+    var cbs=document.querySelectorAll('.eStu:checked');
+    for(var k=0;k<cbs.length;k++)sids.push(cbs[k].value);
+    var exam={id:uid(),title:title,startTime:new Date(start).toISOString(),endTime:new Date(end).toISOString(),duration:dur,studentIds:sids,questions:questions,createdBy:currentUser.id,createdAt:now()};
+    exams.push(exam);saveExams(exams);
+    sids.forEach(function(sid){var s=getUsers().find(function(u){return u.id===sid});if(s)addNotif(sid,'📝 آزمون جدید "'+title+'" برای شما تعریف شد')});
+    toast('✅ آزمون ذخیره شد','success');
+  }
+  closeModal();renderTeacherDash();
+}
+
+function modalExams(){
+  var exams=getExams().filter(function(e){return e.createdBy===currentUser.id}).sort(function(a,b){return b.createdAt.localeCompare(a.createdAt)});
+  var html='<h2 style="margin-bottom:12px">📋 آزمون‌های من</h2>';
+  if(exams.length===0){html+='<p class="empty-state">هنوز آزمونی نیست 📝</p>'}
+  else{
+    exams.forEach(function(e){
+      var rc=getResults().filter(function(r){return r.examId===e.id}).length;
+      html+='<div class="glass fade-in" style="padding:16px;margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><strong style="font-size:1.05rem">'+e.title+'</strong><br><span style="color:var(--text-sec);font-size:0.82rem">🕐 '+formatDate(e.startTime)+' ➡️ '+formatDate(e.endTime)+' | ⏱ '+e.duration+' دقیقه | 📝 '+e.questions.length+' سوال</span><br><span style="color:var(--text-sec);font-size:0.82rem">👥 '+e.studentIds.length+' دانش‌آموز | ✅ '+rc+' پاسخ</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-info btn-sm" onclick="editExam(\''+e.id+'\')">✏️ ویرایش</button><button class="btn btn-danger btn-sm" onclick="deleteExam(\''+e.id+'\')">🗑 حذف</button></div></div></div>';
+    });
+  }
+  openModal(html);
+}
+function editExam(id){
+  var e=getExams().find(function(x){return x.id===id});
+  if(e)openCreateExam(e);
+}
+function deleteExam(id){
+  if(confirm('آیا از حذف این آزمون اطمینان دارید؟')){saveExams(getExams().filter(function(e){return e.id!==id}));toast('آزمون حذف شد','info');modalExams()}
+}
+
+function modalGradeEssays(){
+  var exams=getExams().filter(function(e){return e.createdBy===currentUser.id});
+  var results=getResults().filter(function(r){return exams.some(function(e){return e.id===r.examId})});
+  var html='<h2 style="margin-bottom:12px">✍️ نمره‌دهی تشریحی</h2>';
+  var found=false;
+  results.forEach(function(result){
+    var exam=exams.find(function(e){return e.id===result.examId});
+    if(!exam)return;
+    var stu=getUsers().find(function(u){return u.id===result.studentId});
+    result.answers.forEach(function(ans){
+      var q=exam.questions.find(function(q){return q.id===ans.questionId});
+      if(q&&q.type==='essay'&&ans.teacherScore===undefined){
+        found=true;
+        html+='<div class="glass fade-in" style="padding:16px;margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><strong>👤 '+((stu?stu.username:''))+'</strong> | 📝 '+exam.title+'<br><div style="margin-top:8px;color:var(--text-sec);font-size:0.9rem">'+q.text+'</div><div style="margin-top:10px;padding:12px;background:rgba(200,150,12,0.08);border-radius:var(--radius-sm);border-right:3px solid var(--gold)">پاسخ: <strong>'+(ans.studentAnswer||'---')+'</strong></div></div><div style="display:flex;align-items:center;gap:8px"><input type="number" id="es_'+result.id+'_'+ans.questionId+'" value="0" max="'+q.score+'" step="0.5" style="width:80px;padding:8px;border-radius:8px;border:1px solid var(--border)"><button class="btn btn-gold btn-sm" onclick="submitEssayGrade(\''+result.id+'\',\''+ans.questionId+'\','+q.score+')">ثبت</button></div></div></div>';
+      }
+    });
+  });
+  if(!found)html+='<p class="empty-state">هیچ پاسخ تشریحی برای تصحیح نیست ✅</p>';
+  openModal(html);
+}
+function submitEssayGrade(rid,qid,maxScore){
+  var el=document.getElementById('es_'+rid+'_'+qid);
+  if(!el)return;
+  var sc=parseFloat(el.value);
+  if(isNaN(sc)||sc<0||sc>maxScore){toast('نمره نامعتبر است','error');return}
+  var results=getResults();
+  var r=results.find(function(x){return x.id===rid});
+  if(!r)return;
+  var ans=r.answers.find(function(a){return a.questionId===qid});
+  if(!ans)return;
+  ans.teacherScore=sc;
+  var exam=getExams().find(function(e){return e.id===r.examId});
+  r.totalScore=r.answers.reduce(function(sum,a){var q=exam?exam.questions.find(function(q){return q.id===a.questionId}):null;return sum+((q&&q.type==='essay')?(a.teacherScore||0):(a.autoScore||0))},0);
+  saveResults(results);
+  var stu=getUsers().find(function(u){return u.id===r.studentId});
+  if(stu)addNotif(stu.id,'✅ آزمون "'+exam.title+'" تصحیح شد. نمره: '+r.totalScore);
+  toast('نمره ثبت شد ✅','success');
+  modalGradeEssays();
+}
+
+function modalCreateAssignment(){
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">📄 ایجاد تکلیف</h2>';
+  html+='<div class="form-group"><label>عنوان</label><input type="text" id="asgTitle"></div>';
+  html+='<div class="form-group"><label>توضیحات</label><textarea id="asgDesc" rows="3"></textarea></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="form-group"><label>🕐 شروع</label><input type="datetime-local" id="asgStart"></div><div class="form-group"><label>⏳ ددلاین</label><input type="datetime-local" id="asgDeadline"></div></div>';
+  html+='<div class="form-group"><label>🖼 تصویر</label><input type="file" id="asgImg" accept="image/*" onchange="prevAsgImg(this)"><img id="asgImgPrev" class="img-preview" style="display:none"><input type="hidden" id="asgImgData"></div>';
+  html+='<div class="form-group"><label>👥 گیرندگان</label><div style="max-height:140px;overflow-y:auto;padding:8px;background:rgba(255,255,255,0.04);border-radius:var(--radius-sm);border:1px solid var(--border)">';
+  if(st.length===0)html+='<p style="color:var(--text-sec);font-size:0.85rem">دانش‌آموزی نیست</p>';
+  else st.forEach(function(s){html+='<label style="display:flex;align-items:center;gap:8px;padding:4px 0"><input type="checkbox" value="'+s.id+'" class="asgStu"> '+s.username+'</label>'});
+  html+='</div></div>';
+  html+='<button type="button" class="btn btn-gold" onclick="saveAssignment()">💾 ذخیره</button>';
+  openModal(html);
+}
+function prevAsgImg(i){var p=document.getElementById('asgImgPrev'),h=document.getElementById('asgImgData');if(i.files[0]){var r=new FileReader();r.onload=function(e){p.src=e.target.result;p.style.display='block';h.value=e.target.result};r.readAsDataURL(i.files[0])}}
+function saveAssignment(){
+  var title=document.getElementById('asgTitle').value.trim();
+  var start=document.getElementById('asgStart').value;
+  var deadline=document.getElementById('asgDeadline').value;
+  if(!title||!start||!deadline){toast('عنوان و زمان الزامی است','error');return}
+  var sids=[];var cbs=document.querySelectorAll('.asgStu:checked');for(var i=0;i<cbs.length;i++)sids.push(cbs[i].value);
+  var a={id:uid(),title:title,description:document.getElementById('asgDesc').value,startTime:new Date(start).toISOString(),deadline:new Date(deadline).toISOString(),image:document.getElementById('asgImgData').value||null,studentIds:sids,createdBy:currentUser.id,createdAt:now()};
+  var asgs=getAssignments();asgs.push(a);saveAssignments(asgs);
+  sids.forEach(function(sid){var s=getUsers().find(function(u){return u.id===sid});if(s)addNotif(sid,'📄 تکلیف جدید "'+title+'"')});
+  closeModal();toast('✅ تکلیف ذخیره شد','success');renderTeacherDash();
+}
+
+function modalGradeAssignments(){
+  var subs=getAssignmentSubs();
+  var asgs=getAssignments().filter(function(a){return a.createdBy===currentUser.id});
+  var html='<h2 style="margin-bottom:12px">📊 نمره‌دهی تکالیف</h2>';
+  var found=false;
+  asgs.forEach(function(a){
+    subs.filter(function(s){return s.assignmentId===a.id}).forEach(function(sub){
+      var stu=getUsers().find(function(u){return u.id===sub.studentId});
+      found=true;
+      html+='<div class="glass fade-in" style="padding:16px;margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><strong>'+a.title+'</strong> | 👤 '+(stu?stu.username:'')+'<br><span style="color:var(--text-sec);font-size:0.85rem">پاسخ: '+(sub.answerText||'---')+'</span>'+(sub.answerImage?'<br><img src="'+sub.answerImage+'" style="max-width:150px;margin-top:8px;border-radius:10px;border:1px solid var(--border)">':'')+'<br><span style="color:var(--text-sec);font-size:0.82rem">🕐 '+formatDate(sub.submittedAt)+'</span></div><div style="display:flex;align-items:center;gap:8px"><span style="color:var(--text-sec)">نمره:</span><input type="number" id="ag_'+sub.id+'" value="'+(sub.grade||0)+'" style="width:80px;padding:8px;border-radius:8px;border:1px solid var(--border)"><button class="btn btn-gold btn-sm" onclick="subAsgGrade(\''+sub.id+'\',\''+a.title+'\',\''+sub.studentId+'\')">ثبت</button></div></div></div>';
+    });
+  });
+  if(!found)html+='<p class="empty-state">تکلیفی برای نمره‌دهی نیست ✅</p>';
+  openModal(html);
+}
+function subAsgGrade(sid,title,stId){
+  var el=document.getElementById('ag_'+sid);
+  if(!el)return;
+  var g=parseFloat(el.value);
+  if(isNaN(g)){toast('نمره نامعتبر','error');return}
+  var subs=getAssignmentSubs();
+  var sub=subs.find(function(s){return s.id===sid});
+  if(sub){
+    sub.grade=g;saveAssignmentSubs(subs);
+    var stu=getUsers().find(function(u){return u.id===stId});
+    if(stu){stu.coins=(stu.coins||0)+5;saveUsers(getUsers());addNotif(stu.id,'✅ تکلیف "'+title+'" نمره: '+g)}
+    toast('نمره ثبت شد ✅','success');modalGradeAssignments();
+  }
+}
+
+function modalLeaderboard(){
+  var st=myStudents();
+  var allR=getResults().filter(function(r){return st.some(function(s){return s.id===r.studentId})});
+  var scores={};
+  allR.forEach(function(r){scores[r.studentId]=(scores[r.studentId]||0)+r.totalScore});
+  var ranking=st.map(function(s){return{name:s.username,sc:scores[s.id]||0}}).sort(function(a,b){return b.sc-a.sc});
+  var html='<h2 style="margin-bottom:14px">🏆 جدول برترین‌ها</h2>';
+  if(ranking.length===0)html+='<p class="empty-state">دانش‌آموزی نیست</p>';
+  else{
+    html+='<table class="leaderboard-t"><thead><tr><th>رتبه</th><th>👤 نام</th><th>⭐ امتیاز</th></tr></thead><tbody>';
+    ranking.forEach(function(s,i){html+='<tr><td>'+(i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1)+'</td><td>'+s.name+'</td><td style="font-weight:700;color:var(--gold)">'+s.sc+'</td></tr>'});
+    html+='</tbody></table>';
+  }
+  openModal(html);
+}
+
+function modalSendNotification(){
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">📣 ارسال اعلان</h2>';
+  html+='<div class="form-group"><label>گیرنده</label><select id="notifTarget" onchange="toggleNotifTarget()"><option value="all">📢 همه</option><option value="single">👤 خاص</option></select></div>';
+  html+='<div class="form-group" id="notifStuSelect" style="display:none"><select id="notifStuId">';
+  st.forEach(function(s){html+='<option value="'+s.id+'">'+s.username+'</option>'});
+  html+='</select></div>';
+  html+='<div class="form-group"><label>پیام</label><textarea id="notifMsg" rows="3" placeholder="متن اعلان..."></textarea></div>';
+  html+='<button class="btn btn-gold" onclick="sendNotifMsg()">📤 ارسال</button>';
+  openModal(html);
+}
+function toggleNotifTarget(){document.getElementById('notifStuSelect').style.display=document.getElementById('notifTarget').value==='single'?'block':'none'}
+function sendNotifMsg(){
+  var msg=document.getElementById('notifMsg').value.trim();
+  if(!msg){toast('متن اعلان را بنویسید','error');return}
+  var t=document.getElementById('notifTarget').value;
+  if(t==='all'){myStudents().forEach(function(s){addNotif(s.id,'📣 '+msg)})}
+  else{addNotif(document.getElementById('notifStuId').value,'📣 '+msg)}
+  closeModal();toast('اعلان ارسال شد 📣','success');
+}
+
+function modalChatSystem(){
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">💬 سیستم چت</h2>';
+  html+='<div class="form-group"><label>انتخاب</label><select id="chatWith"><option value="">همه</option>';
+  st.forEach(function(s){html+='<option value="'+s.id+'">'+s.username+'</option>'});
+  html+='</select></div>';
+  html+='<div class="chat-container"><div class="chat-messages" id="chatMsgs"><div class="chat-message msg-received">سلام! چطور می‌تونم کمک کنم؟</div></div><div class="chat-input"><input type="text" id="chatInp" placeholder="پیام..."><button onclick="sendChatMsg()">ارسال</button></div></div>';
+  openModal(html);
+}
+function sendChatMsg(){
+  var msg=document.getElementById('chatInp').value.trim();
+  if(!msg)return;
+  var c=document.getElementById('chatMsgs');
+  var d=document.createElement('div');d.className='chat-message msg-sent';d.textContent=msg;c.appendChild(d);
+  document.getElementById('chatInp').value='';c.scrollTop=c.scrollHeight;
+  var chats=getChats();chats.push({id:uid(),sender:currentUser.id,recipient:document.getElementById('chatWith').value||'all',message:msg,timestamp:now(),read:false});saveChats(chats);
+}
+
+function modalFileManager(){
+  var files=getFiles().filter(function(f){return f.owner===currentUser.id});
+  var html='<h2 style="margin-bottom:14px">📁 فایل‌های درسی</h2>';
+  html+='<div class="form-group"><label>آپلود</label><input type="file" id="fileUp" onchange="prevFile()"><div id="filePrev" style="margin-top:10px"></div></div>';
+  html+='<div class="file-manager" id="fileMgr">';
+  if(files.length===0)html+='<p style="text-align:center;color:var(--text-sec)">فایلی نیست</p>';
+  else files.forEach(function(f){html+='<div class="file-item" onclick="dlFile(\''+f.id+'\')"><i>📁</i><div>'+f.name+'</div><small>'+formatDate(f.uploadedAt)+'</small></div>'});
+  html+='</div>';
+  openModal(html);
+}
+function prevFile(){
+  var i=document.getElementById('fileUp');var file=i.files[0];if(!file)return;
+  var r=new FileReader();r.onload=function(e){
+    var p=document.getElementById('filePrev');
+    p.innerHTML=(file.type.startsWith('image/')?'<img src="'+e.target.result+'" style="max-width:200px;border-radius:10px;border:1px solid var(--border)">':'<div style="padding:10px;background:rgba(200,150,12,0.1);border-radius:var(--radius-sm);text-align:center">'+file.name+'</div>');
+    p.innerHTML+='<button class="btn btn-gold" style="margin-top:10px" onclick="uploadFile(\''+e.target.result+'\',\''+file.name.replace(/'/g,"\\'")+'\')">آپلود</button>';
+  };r.readAsDataURL(file);
+}
+function uploadFile(dataUrl,fileName){
+  var files=getFiles();files.push({id:uid(),owner:currentUser.id,name:fileName,data:dataUrl,uploadedAt:now(),downloads:0});saveFiles(files);
+  modalFileManager();toast('فایل آپلود شد','success');
+}
+function dlFile(id){
+  var f=getFiles().find(function(x){return x.id===id});if(!f)return;
+  var files=getFiles();var idx=files.findIndex(function(x){return x.id===id});files[idx].downloads++;saveFiles(files);
+  var a=document.createElement('a');a.href=f.data;a.download=f.name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('فایل دانلود شد','success');
+}
+
+function modalPolls(){
+  var html='<h2 style="margin-bottom:14px">📊 نظرسنجی‌ها</h2>';
+  html+='<div class="form-group"><label>عنوان</label><input type="text" id="pollTitle" placeholder="موضوع"></div>';
+  html+='<div class="form-group"><label>گزینه‌ها</label><div id="pollOpts"><div class="option-row"><input type="text" class="pollOpt" placeholder="گزینه ۱"><button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button></div><div class="option-row"><input type="text" class="pollOpt" placeholder="گزینه ۲"><button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button></div></div><button class="btn btn-outline btn-sm" onclick="addPollOpt()">+ گزینه</button></div>';
+  html+='<button class="btn btn-gold" onclick="createPoll()">ایجاد</button><div id="existPolls" style="margin-top:20px"></div>';
+  openModal(html);loadExistPolls();
+}
+function addPollOpt(){var c=document.getElementById('pollOpts');var d=document.createElement('div');d.className='option-row';d.innerHTML='<input type="text" class="pollOpt" placeholder="گزینه جدید"><button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>';c.appendChild(d)}
+function createPoll(){
+  var t=document.getElementById('pollTitle').value.trim();
+  var opts=[];document.querySelectorAll('.pollOpt').forEach(function(el){if(el.value.trim())opts.push(el.value.trim())});
+  if(!t||opts.length<2){toast('عنوان و حداقل ۲ گزینه الزامی است','error');return}
+  var p={id:uid(),title:t,options:opts.map(function(o){return{text:o,votes:0}}),creator:currentUser.id,createdAt:now(),responses:{}};
+  var polls=getPolls();polls.push(p);savePolls(polls);
+  toast('نظرسنجی ایجاد شد','success');
+  document.getElementById('pollTitle').value='';
+  modalPolls();
+}
+function loadExistPolls(){
+  var polls=getPolls().filter(function(p){return p.creator===currentUser.id});
+  var c=document.getElementById('existPolls');
+  if(!c)return;
+  if(polls.length===0)c.innerHTML='<p style="color:var(--text-sec);text-align:center">نظرسنجی نیست</p>';
+  else c.innerHTML=polls.map(function(p){return'<div class="glass" style="padding:15px;margin:10px 0"><strong>'+p.title+'</strong><div class="poll-results">'+p.options.map(function(o){return'<div style="display:flex;justify-content:space-between;margin:5px 0"><span>'+o.text+'</span><span>'+o.votes+' رأی</span></div>'}).join('')+'</div><button class="btn btn-danger btn-sm" onclick="delPoll(\''+p.id+'\')">حذف</button></div>'}).join('');
+}
+function delPoll(id){if(confirm('حذف شود؟')){savePolls(getPolls().filter(function(p){return p.id!==id}));loadExistPolls();toast('حذف شد','info')}}
+
+function modalReports(){
+  var st=myStudents();var results=getResults();
+  var scores=st.map(function(student){var sr=results.filter(function(r){return r.studentId===student.id});var avg=sr.length>0?sr.reduce(function(s,r){return s+r.totalScore},0)/sr.length:0;return{name:student.username,avg:avg,count:sr.length}});
+  var html='<h2 style="margin-bottom:14px">📈 گزارش عملکرد</h2>';
+  html+='<div style="height:300px"><canvas id="perfChart"></canvas></div>';
+  html+='<table class="leaderboard-t" style="margin-top:20px"><thead><tr><th>نام</th><th>آزمون</th><th>میانگین</th></tr></thead><tbody>';
+  scores.forEach(function(s){html+='<tr><td>'+s.name+'</td><td>'+s.count+'</td><td>'+Math.round(s.avg)+'</td></tr>'});
+  html+='</tbody></table>';
+  openModal(html);
+  setTimeout(function(){
+    var ctx=document.getElementById('perfChart');if(!ctx)return;
+    new Chart(ctx.getContext('2d'),{type:'bar',data:{labels:scores.map(function(s){return s.name}),datasets:[{label:'میانگین نمرات',data:scores.map(function(s){return Math.round(s.avg)}),backgroundColor:'rgba(200,150,12,0.6)',borderColor:'rgba(200,150,12,1)',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+  },100);
+}
+
+function modalChallenges(){
+  var html='<h2 style="margin-bottom:14px">🎯 چالش‌ها</h2>';
+  html+='<div class="form-group"><label>عنوان</label><input type="text" id="chTitle"></div>';
+  html+='<div class="form-group"><label>توضیحات</label><textarea id="chDesc" rows="3"></textarea></div>';
+  html+='<div class="form-group"><label>امتیاز</label><input type="number" id="chPoints" value="10" min="1"></div>';
+  html+='<button class="btn btn-gold" onclick="createCh()">ایجاد</button><div id="existCh" style="margin-top:20px"></div>';
+  openModal(html);loadCh();
+}
+function createCh(){
+  var t=document.getElementById('chTitle').value.trim();var d=document.getElementById('chDesc').value.trim();var p=parseInt(document.getElementById('chPoints').value)||10;
+  if(!t||!d){toast('عنوان و توضیحات الزامی است','error');return}
+  var ch={id:uid(),title:t,description:d,points:p,creator:currentUser.id,createdAt:now(),participants:[]};
+  var chs=getChallenges();chs.push(ch);saveChallenges(chs);
+  toast('چالش ایجاد شد','success');modalChallenges();
+}
+function loadCh(){
+  var chs=getChallenges().filter(function(c){return c.creator===currentUser.id});
+  var c=document.getElementById('existCh');
+  if(!c)return;
+  if(chs.length===0)c.innerHTML='<p style="color:var(--text-sec);text-align:center">چالشی نیست</p>';
+  else c.innerHTML=chs.map(function(ch){return'<div class="glass" style="padding:15px;margin:10px 0"><strong>'+ch.title+'</strong><p>'+ch.description+'</p><div style="display:flex;justify-content:space-between"><span>امتیاز: '+ch.points+'</span><button class="btn btn-danger btn-sm" onclick="delCh(\''+ch.id+'\')">حذف</button></div></div>'}).join('');
+}
+function delCh(id){if(confirm('حذف شود؟')){saveChallenges(getChallenges().filter(function(c){return c.id!==id}));loadCh()}}
+
+function modalCertificates(){
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">🎓 گواهینامه</h2>';
+  html+='<div class="form-group"><label>دانش‌آموز</label><select id="certStu">';
+  st.forEach(function(s){html+='<option value="'+s.id+'">'+s.username+'</option>'});
+  html+='</select></div>';
+  html+='<div class="form-group"><label>عنوان</label><input type="text" id="certTitle" value="گواهی شرکت در دوره"></div>';
+  html+='<div class="form-group"><label>توضیحات</label><textarea id="certDesc" rows="3"></textarea></div>';
+  html+='<button class="btn btn-gold" onclick="genCert()">تولید</button><div id="certList" style="margin-top:20px"></div>';
+  openModal(html);loadCerts();
+}
+function genCert(){
+  var sid=document.getElementById('certStu').value;var t=document.getElementById('certTitle').value.trim();var d=document.getElementById('certDesc').value.trim();
+  if(!sid||!t){toast('الزامی است','error');return}
+  var stu=getUsers().find(function(u){return u.id===sid});if(!stu){toast('یافت نشد','error');return}
+  var cert={id:uid(),studentId:sid,studentName:stu.username,title:t,description:d,issuer:currentUser.username,issuedAt:now()};
+  var certs=getCertificates();certs.push(cert);saveCertificates(certs);
+  addNotif(sid,'🎓 گواهینامه "'+t+'" برای شما صادر شد!');
+  toast('گواهینامه تولید شد','success');modalCertificates();
+}
+function loadCerts(){
+  var certs=getCertificates();var c=document.getElementById('certList');
+  if(!c)return;
+  if(certs.length===0)c.innerHTML='<p style="color:var(--text-sec);text-align:center">گواهینامه‌ای نیست</p>';
+  else c.innerHTML=certs.map(function(cert){return'<div class="glass" style="padding:15px;margin:10px 0"><strong>'+cert.title+'</strong><p>'+cert.studentName+'</p><div style="display:flex;justify-content:space-between"><span>'+formatDate(cert.issuedAt)+'</span><button class="btn btn-info btn-sm" onclick="dlCert(\''+cert.id+'\')">📥 دانلود</button></div></div>'}).join('');
+}
+function dlCert(id){
+  var cert=getCertificates().find(function(c){return c.id===id});if(!cert)return;
+  var canvas=document.createElement('canvas');canvas.width=800;canvas.height=600;var ctx=canvas.getContext('2d');
+  ctx.fillStyle='#f9f6f0';ctx.fillRect(0,0,800,600);ctx.strokeStyle='#c8960c';ctx.lineWidth=10;ctx.strokeRect(20,20,760,560);
+  ctx.font='bold 40px Vazirmatn';ctx.fillStyle='#2c2416';ctx.textAlign='center';ctx.fillText('گواهینامه',400,120);
+  ctx.font='bold 30px Vazirmatn';ctx.fillStyle='#c8960c';ctx.fillText(cert.studentName,400,200);
+  ctx.font='20px Vazirmatn';ctx.fillStyle='#5c4a2e';ctx.fillText(cert.description||'گواهی شرکت در دوره',400,260);
+  ctx.font='italic 20px Vazirmatn';ctx.fillStyle='#5c4a2e';ctx.fillText('صادر شده توسط: '+cert.issuer,400,320);
+  ctx.font='16px Vazirmatn';ctx.fillStyle='#5c4a2e';ctx.fillText('تاریخ: '+formatDate(cert.issuedAt),400,360);
+  var a=document.createElement('a');a.href=canvas.toDataURL();a.download='certificate_'+cert.studentName+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  toast('دانلود شد','success');
+}
+
+function modalSecurityLog(){
+  var logs=getSecurityLogs().slice(-20).reverse();
+  var html='<h2 style="margin-bottom:14px">🔒 لاگ امنیتی</h2><div class="security-log">';
+  if(logs.length===0)html+='<p style="text-align:center;color:var(--text-sec)">لاگی نیست</p>';
+  else logs.forEach(function(l){html+='<div class="security-entry"><div style="font-weight:600">'+l.action+'</div><div style="font-size:0.8rem;color:var(--text-sec)">'+l.details+'</div><div style="font-size:0.7rem;color:var(--text-sec);margin-top:4px">'+formatDate(l.timestamp)+'</div></div>'});
+  html+='</div>';openModal(html);
+}
+
+function modalVirtualClassroom(){
+  var html='<h2 style="margin-bottom:14px">📺 کلاس مجازی</h2>';
+  html+='<div class="classroom-container"><div class="video-feed"><div style="text-align:center;color:var(--text-sec)"><div style="font-size:3rem">📹</div><div>کلاس مجازی</div><div style="font-size:0.9rem;margin-top:10px">دانش‌آموزان: 0</div></div></div>';
+  html+='<div class="controls"><button class="control-btn">🎤</button><button class="control-btn">📷</button><button class="control-btn">🖥️</button><button class="control-btn">💬</button><button class="control-btn" onclick="endClass()">⏹️</button></div>';
+  html+='<div class="chat-container" style="height:150px;margin-top:10px"><div class="chat-messages" id="crChat"><div class="chat-message msg-received">کلاس شروع شد! 🌟</div></div><div class="chat-input"><input type="text" id="crInp" placeholder="پیام..."><button onclick="sendCR()">ارسال</button></div></div></div>';
+  openModal(html);
+}
+function sendCR(){var m=document.getElementById('crInp').value.trim();if(!m)return;var c=document.getElementById('crChat');var d=document.createElement('div');d.className='chat-message msg-sent';d.textContent=m;c.appendChild(d);document.getElementById('crInp').value='';c.scrollTop=c.scrollHeight}
+function endClass(){closeModal();toast('کلاس پایان یافت','info')}
+
+function modalAiAnalysis(){
+  var st=myStudents();var results=getResults();
+  var data=st.map(function(student){var sr=results.filter(function(r){return r.studentId===student.id});var avg=sr.length>0?sr.reduce(function(s,r){return s+r.totalScore},0)/sr.length:0;var pat=avg>80?'excellent':avg>60?'good':avg>40?'needs_improvement':'struggling';return{name:student.username,avg:avg,count:sr.length,pat:pat}});
+  var html='<h2 style="margin-bottom:14px">🤖 تحلیل هوشمند</h2>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0"><span style="background:var(--success);padding:8px 16px;border-radius:50px;color:#fff">عالی: '+data.filter(function(d){return d.pat==='excellent'}).length+'</span><span style="background:var(--info);padding:8px 16px;border-radius:50px;color:#fff">خوب: '+data.filter(function(d){return d.pat==='good'}).length+'</span><span style="background:var(--warning);padding:8px 16px;border-radius:50px;color:#fff">نیاز بهبود: '+data.filter(function(d){return d.pat==='needs_improvement'}).length+'</span><span style="background:var(--danger);padding:8px 16px;border-radius:50px;color:#fff">نیاز کمک: '+data.filter(function(d){return d.pat==='struggling'}).length+'</span></div>';
+  html+='<table class="leaderboard-t"><thead><tr><th>نام</th><th>میانگین</th><th>آزمون</th><th>وضعیت</th></tr></thead><tbody>';
+  data.forEach(function(d){var bg=d.pat==='excellent'?'var(--success)':d.pat==='good'?'var(--info)':d.pat==='needs_improvement'?'var(--warning)':'var(--danger)';var lb=d.pat==='excellent'?'عالی':d.pat==='good'?'خوب':d.pat==='needs_improvement'?'نیاز بهبود':'نیاز کمک';html+='<tr><td>'+d.name+'</td><td>'+Math.round(d.avg)+'</td><td>'+d.count+'</td><td><span style="background:'+bg+';color:#fff;padding:4px 12px;border-radius:50px;font-size:0.8rem">'+lb+'</span></td></tr>'});
+  html+='</tbody></table>';
+  openModal(html);
+}
+
+function modalFeedbacks(){
+  var fbs=getFeedbacks().filter(function(f){return f.to===currentUser.id});
+  var st=myStudents();
+  var html='<h2 style="margin-bottom:14px">💬 بازخوردها</h2>';
+  if(fbs.length===0)html+='<p style="text-align:center;color:var(--text-sec)">بازخوردی نیست</p>';
+  else fbs.forEach(function(fb){html+='<div class="feedback-item"><div style="font-weight:600">از: '+fb.fromName+'</div><div style="margin:8px 0">'+fb.text+'</div><small style="color:var(--text-sec)">'+formatDate(fb.timestamp)+'</small><span style="background:var(--gold);color:#1a1410;padding:2px 8px;border-radius:50px;font-size:0.8rem;margin-right:8px">'+fb.rating+'/5</span></div>'});
+  html+='<h3 style="margin:20px 0 10px">ارسال بازخورد</h3>';
+  html+='<div class="form-group"><label>دانش‌آموز</label><select id="fbStu">';
+  st.forEach(function(s){html+='<option value="'+s.id+'">'+s.username+'</option>'});
+  html+='</select></div><div class="form-group"><label>متن</label><textarea id="fbText" rows="3"></textarea></div><div class="form-group"><label>امتیاز (1-5)</label><input type="number" id="fbRate" min="1" max="5" value="5"></div>';
+  html+='<button class="btn btn-gold" onclick="sendFb()">ارسال</button>';
+  openModal(html);
+}
+function sendFb(){
+  var sid=document.getElementById('fbStu').value;var t=document.getElementById('fbText').value.trim();var r=parseInt(document.getElementById('fbRate').value);
+  if(!sid||!t||isNaN(r)){toast('پر کنید','error');return}
+  var stu=getUsers().find(function(u){return u.id===sid});if(!stu){toast('یافت نشد','error');return}
+  var fb={id:uid(),from:currentUser.id,fromName:currentUser.username,to:sid,toName:stu.username,text:t,rating:r,timestamp:now()};
+  var fbs=getFeedbacks();fbs.push(fb);saveFeedbacks(fbs);
+  toast('بازخورد ارسال شد','success');modalFeedbacks();
+}
+
+// ===== STUDENT DASHBOARD =====
+function renderStudentDash(){
+  var su=getUsers().find(function(u){return u.id===currentUser.id});
+  if(su){currentUser=su;LS.s('currentUser',su);document.getElementById('studentCoins').textContent=su.coins||0}
+  var mr=getResults().filter(function(r){return r.studentId===currentUser.id});
+  document.getElementById('statExams').textContent=mr.length;
+  document.getElementById('statAvg').textContent=mr.length>0?Math.round(mr.reduce(function(s,r){return s+r.totalScore},0)/mr.length):0;
+  document.getElementById('statBadges').textContent=getBadges().filter(function(b){return b.userId===currentUser.id}).length;
+  document.getElementById('statAssignments').textContent=getAssignmentSubs().filter(function(s){return s.studentId===currentUser.id}).length;
+  var cards=[
+    {icon:'📝',title:'آزمون‌ها',desc:'شرکت در آزمون',action:'studentExams'},
+    {icon:'📄',title:'تکالیف',desc:'مشاهده و ارسال',action:'studentAssignments'},
+    {icon:'📊',title:'نمودار',desc:'روند نمرات',action:'studentChart'},
+    {icon:'🏅',title:'نشان‌ها',desc:'افتخارات',action:'studentBadges'},
+    {icon:'💬',title:'چت',desc:'ارتباط با معلم',action:'studentChat'},
+    {icon:'📁',title:'فایل‌ها',desc:'دانلود',action:'studentFiles'},
+    {icon:'📊',title:'نظرسنجی',desc:'پاسخ',action:'studentPolls'},
+    {icon:'🎯',title:'چالش‌ها',desc:'چالش روزانه',action:'studentChallenges'},
+    {icon:'🤖',title:'دستیار هوشمند',desc:'پاسخ سوالات با AI',action:'aiAssistant'},
+    {icon:'🎓',title:'گواهینامه‌ها',desc:'مشاهده',action:'studentCerts'},
+    {icon:'💬',title:'بازخورد',desc:'ارائه نظر',action:'giveFeedback'},
+    {icon:'📺',title:'کلاس آنلاین',desc:'شرکت در کلاس مجازی',action:'studentClassroom'}
+  ];
+  var g=document.getElementById('studentGrid');g.innerHTML='';
+  cards.forEach(function(card){var d=document.createElement('div');d.className='dash-card glass fade-in';d.innerHTML='<span class="card-icon">'+card.icon+'</span><div><h3>'+card.title+'</h3><p>'+card.desc+'</p></div>';d.setAttribute('onclick','studentAction(\''+card.action+'\')');g.appendChild(d)});
+}
+function studentAction(action){
+  var actions={studentExams:modalStudentExams,studentAssignments:modalStudentAssignments,studentChart:modalStudentChart,studentBadges:modalStudentBadges,studentChat:modalStudentChat,studentFiles:modalStudentFiles,studentPolls:modalStudentPolls,studentChallenges:modalStudentChallenges,aiAssistant:modalAiAssistant,studentCerts:modalStudentCerts,giveFeedback:modalGiveFeedback,studentClassroom:modalStudentClassroom};
+  if(actions[action])actions[action]();
+}
+
+function modalStudentExams(){
+  var nowTs=Date.now();
+  var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});
+  if(!teacher){openModal('<p class="empty-state">معلمی نیست 😕</p>');return}
+  var avail=getExams().filter(function(exam){
+    if(exam.createdBy!==teacher.id)return false;
+    var s=new Date(exam.startTime).getTime(),e=new Date(exam.endTime).getTime();
+    if(nowTs<s||nowTs>e)return false;
+    if(exam.studentIds.length>0&&exam.studentIds.indexOf(currentUser.id)===-1)return false;
+    return!getResults().some(function(r){return r.studentId===currentUser.id&&r.examId===exam.id});
+  });
+  var html='<h2 style="margin-bottom:14px">📝 آزمون‌ها</h2>';
+  if(avail.length===0)html+='<p class="empty-state">آزمون فعالی نیست 💤</p>';
+  else avail.forEach(function(exam){var left=Math.floor((new Date(exam.endTime).getTime()-nowTs)/60000);html+='<div class="glass fade-in" style="padding:18px;margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><strong style="font-size:1.1rem">'+exam.title+'</strong><br><span style="color:var(--text-sec);font-size:0.85rem">⏱ '+exam.duration+' دقیقه | 📝 '+exam.questions.length+' سوال</span><br><span style="color:var(--text-sec);font-size:0.85rem">⏳ '+left+' دقیقه تا پایان</span></div><button class="btn btn-gold" onclick="startExam(\''+exam.id+'\')">🚀 شروع</button></div></div>'});
+  openModal(html);
+}
+
+function startExam(examId){
+  var exam=getExams().find(function(e){return e.id===examId});if(!exam){toast('یافت نشد','error');return}
+  var nowTs=Date.now();var s=new Date(exam.startTime).getTime(),e=new Date(exam.endTime).getTime();
+  if(nowTs<s||nowTs>e){toast('زمان مجاز نیست','error');return}
+  if(getResults().some(function(r){return r.studentId===currentUser.id&&r.examId===examId})){toast('قبلاً شرکت کرده‌اید','error');return}
+  logSecurity(currentUser.id,'exam_start',{examId:exam.id,title:exam.title});
+  var sq=[...exam.questions].sort(function(){return Math.random()-0.5});
+  examState={exam:{...exam,questions:sq},answers:new Array(sq.length).fill(null),curIdx:0,timeLeft:exam.duration*60};
+  closeModal();renderExam();
+}
+
+function renderExam(){
+  if(!examState)return;
+  var ex=examState.exam,ci=examState.curIdx,tl=examState.timeLeft;
+  if(ci>=ex.questions.length){submitExam();return}
+  var q=ex.questions[ci];var pct=((ci)/ex.questions.length)*100;
+  var html='<div class="exam-header-c glass"><h2 style="font-size:1.1rem">📝 '+ex.title+'</h2><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div class="progress-bar-c" style="width:200px;height:8px"><div class="progress-bar-f" id="examPBar" style="width:'+pct+'%"></div></div><div class="timer-display" id="examTimer">⏱ '+fmtTime(tl)+'</div></div></div>';
+  html+='<div class="exam-body"><div style="text-align:center;margin-bottom:12px;color:var(--text-sec);font-size:0.85rem">سوال '+(ci+1)+' از '+ex.questions.length+' | نمره: '+q.score+'</div>';
+  html+='<div class="exam-question-card"><div style="font-size:1.05rem;margin-bottom:14px;line-height:1.8">'+q.text+'</div>';
+  if(q.image)html+='<img src="'+q.image+'" style="max-width:100%;margin:14px 0;border-radius:14px;border:1px solid var(--border)">';
+  html+='<div style="margin-top:18px">';
+  if(q.type==='mcq'){q.options.forEach(function(opt){html+='<label><input type="radio" name="q_'+q.id+'" value="'+opt+'" '+((examState.answers[ci]===opt)?'checked':'')+'><span>'+opt+'</span></label>'})}
+  else if(q.type==='truefalse'){html+='<label><input type="radio" name="q_'+q.id+'" value="درست" '+((examState.answers[ci]==='درست')?'checked':'')+'><span>✅ درست</span></label><label><input type="radio" name="q_'+q.id+'" value="غلط" '+((examState.answers[ci]==='غلط')?'checked':'')+'><span>❌ غلط</span></label>'}
+  else if(q.type==='fill'){html+='<input id="fillAns" type="text" value="'+((examState.answers[ci])||'')+'" placeholder="پاسخ..." style="width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.05)"></div>'}
+  else if(q.type==='essay'){html+='<textarea id="essayAns" rows="5" placeholder="پاسخ تشریحی..." style="width:100%;padding:14px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.05);resize:vertical;min-height:120px">'+((examState.answers[ci])||'')+'</textarea>'}
+  html+='</div></div>';
+  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><button class="btn btn-outline" onclick="prevQ()" '+((ci===0)?'disabled style="opacity:0.4"':'')+'>⬅️ قبلی</button><button class="btn btn-gold btn-lg" onclick="nextQ()">'+((ci===ex.questions.length-1)?'📤 پایان':'بعدی ➡️')+'</button></div></div>';
+  document.getElementById('examFullPage').innerHTML=html;
+  document.getElementById('examFullPage').classList.remove('hidden');
+  document.getElementById('studentDashboard').classList.add('hidden');
+  document.getElementById('teacherDashboard').classList.add('hidden');
+  if(examTimer)clearInterval(examTimer);
+  examTimer=setInterval(function(){
+    examState.timeLeft--;var t=document.getElementById('examTimer');
+    if(t){t.textContent='⏱ '+fmtTime(examState.timeLeft);if(examState.timeLeft<=60)t.classList.add('timer-warning')}
+    if(examState.timeLeft<=0){clearInterval(examTimer);toast('⏰ زمان تمام شد','error');submitExam()}
+  },1000);
+}
+function fmtTime(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function saveCurAns(){
+  if(!examState)return;
+  var q=examState.exam.questions[examState.curIdx];var ans=null;
+  if(q.type==='mcq'||q.type==='truefalse'){var ck=document.querySelector('input[name="q_'+q.id+'"]:checked');ans=ck?ck.value:null}
+  else if(q.type==='fill'){var el=document.getElementById('fillAns');ans=el?el.value.trim():null}
+  else if(q.type==='essay'){var el=document.getElementById('essayAns');ans=el?el.value.trim():null}
+  examState.answers[examState.curIdx]=ans;
+}
+function prevQ(){saveCurAns();if(examState.curIdx>0){examState.curIdx--;renderExam()}}
+function nextQ(){saveCurAns();examState.curIdx++;if(examState.curIdx>=examState.exam.questions.length)submitExam();else renderExam()}
+
+function submitExam(){
+  if(examTimer){clearInterval(examTimer);examTimer=null}
+  if(!examState)return;
+  var ex=examState.exam,ans=examState.answers;var total=0;
+  var processed=ex.questions.map(function(q,i){var sa=ans[i]||'';var auto=0;if(q.type!=='essay'&&sa.trim().toLowerCase()===q.answer.trim().toLowerCase())auto=q.score;total+=auto;return{questionId:q.id,studentAnswer:sa,autoScore:q.type==='essay'?undefined:auto,teacherScore:q.type==='essay'?undefined:auto}});
+  var maxScore=ex.questions.reduce(function(s,q){return s+q.score},0);
+  var result={id:uid(),examId:ex.id,studentId:currentUser.id,answers:processed,totalScore:total,maxScore:maxScore,submittedAt:now()};
+  var results=getResults();results.push(result);saveResults(results);
+  logSecurity(currentUser.id,'exam_end',{examId:ex.id,score:total});
+  if(maxScore>0&&total>=maxScore*0.8){
+    var badges=getBadges();
+    if(!badges.find(function(b){return b.userId===currentUser.id&&b.examId===ex.id})){
+      badges.push({id:uid(),userId:currentUser.id,examId:ex.id,name:ex.title+' ⭐',earnedAt:now()});saveBadges(badges);
+      var users=getUsers();var u=users.find(function(x){return x.id===currentUser.id});if(u){u.coins=(u.coins||0)+10;saveUsers(users);currentUser=u;LS.s('currentUser',u)}
+    }
+  }
+  examState=null;hideExam();navigate();
+  toast('✅ نمره: '+total+' از '+maxScore,total>=maxScore*0.8?'success':'info');
+}
+function hideExam(){document.getElementById('examFullPage').classList.add('hidden');document.getElementById('examFullPage').innerHTML='';if(examTimer){clearInterval(examTimer);examTimer=null}}
+
+function modalStudentAssignments(){
+  var nowTs=Date.now();
+  var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});
+  if(!teacher){openModal('<p class="empty-state">معلمی نیست</p>');return}
+  var asgs=getAssignments().filter(function(a){
+    if(a.createdBy!==teacher.id)return false;
+    var s=new Date(a.startTime).getTime(),e=new Date(a.deadline).getTime();
+    return nowTs>=s&&nowTs<=e&&(a.studentIds.length===0||a.studentIds.indexOf(currentUser.id)!==-1);
+  });
+  var subs=getAssignmentSubs();
+  var html='<h2 style="margin-bottom:14px">📄 تکالیف</h2>';
+  if(asgs.length===0)html+='<p class="empty-state">تکلیفی نیست 💤</p>';
+  else asgs.forEach(function(a){
+    var sub=subs.find(function(s){return s.assignmentId===a.id&&s.studentId===currentUser.id});
+    var left=Math.max(0,Math.floor((new Date(a.deadline).getTime()-nowTs)/60000));
+    html+='<div class="glass fade-in" style="padding:18px;margin:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><strong style="font-size:1.05rem">'+a.title+'</strong><br><span style="color:var(--text-sec);font-size:0.9rem">'+(a.description||'')+'</span>'+(a.image?'<br><img src="'+a.image+'" style="max-width:200px;margin-top:10px;border-radius:10px;border:1px solid var(--border)">':'')+'<br><span style="color:var(--text-sec);font-size:0.82rem">⏳ '+left+' دقیقه</span></div>';
+    if(sub)html+='<div style="text-align:center"><span style="background:var(--success);color:#fff;padding:6px 16px;border-radius:50px;font-size:0.85rem">✅ ارسال شده</span><br><span style="color:var(--gold);font-weight:700;margin-top:6px;display:block">نمره: '+(sub.grade!==null?sub.grade:'⏳ در انتظار')+'</span></div>';
+    else html+='<button class="btn btn-gold" onclick="showAsgForm(\''+a.id+'\')">📤 ارسال</button>';
+    html+='</div></div>';
+  });
+  openModal(html);
+}
+function showAsgForm(id){
+  var html='<h2 style="margin-bottom:14px">📤 ارسال تکلیف</h2>';
+  html+='<div class="form-group"><label>پاسخ</label><textarea id="asgAnsTxt" rows="4" placeholder="پاسخ..."></textarea></div>';
+  html+='<div class="form-group"><label>تصویر</label><input type="file" id="asgAnsImg" accept="image/*" onchange="prevStuImg(this)"><img id="asgAnsPrev" class="img-preview" style="display:none"><input type="hidden" id="asgAnsImgData"></div>';
+  html+='<button class="btn btn-gold" onclick="submitAsg(\''+id+'\')">📤 ارسال</button>';
+  openModal(html);
+}
+function prevStuImg(i){var p=document.getElementById('asgAnsPrev'),h=document.getElementById('asgAnsImgData');if(i.files[0]){var r=new FileReader();r.onload=function(e){p.src=e.target.result;p.style.display='block';h.value=e.target.result};r.readAsDataURL(i.files[0])}}
+function submitAsg(id){var t=document.getElementById('asgAnsTxt').value.trim();var img=document.getElementById('asgAnsImgData').value;if(!t&&!img){toast('پاسخ را وارد کنید','error');return}var subs=getAssignmentSubs();subs.push({id:uid(),assignmentId:id,studentId:currentUser.id,answerText:t,answerImage:img,submittedAt:now(),grade:null});saveAssignmentSubs(subs);closeModal();toast('✅ ارسال شد','success');modalStudentAssignments()}
+
+function modalStudentChart(){
+  openModal('<h2 style="margin-bottom:14px">📊 نمودار</h2><div style="height:300px"><canvas id="progChart"></canvas></div>');
+  setTimeout(function(){
+    var mr=getResults().filter(function(r){return r.studentId===currentUser.id}).sort(function(a,b){return new Date(a.submittedAt)-new Date(b.submittedAt)});
+    if(mr.length===0){document.getElementById('progChart').parentElement.innerHTML='<p class="empty-state">آزمونی نداده‌اید</p>';return}
+    new Chart(document.getElementById('progChart').getContext('2d'),{type:'line',data:{labels:mr.map(function(_,i){return'آزمون '+(i+1)}),datasets:[{label:'نمره',data:mr.map(function(r){return r.totalScore}),borderColor:'#c8960c',backgroundColor:'rgba(200,150,12,0.1)',borderWidth:3,fill:true,tension:0.4}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}},plugins:{legend:{labels:{font:{family:'Vazirmatn'}}}}}});
+  },150);
+}
+
+function modalStudentBadges(){
+  var badges=getBadges().filter(function(b){return b.userId===currentUser.id});
+  var u=getUsers().find(function(x){return x.id===currentUser.id});
+  var html='<h2 style="margin-bottom:14px">🏅 نشان‌ها</h2>';
+  html+='<div style="text-align:center;padding:24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:var(--radius);color:#fff;margin-bottom:18px"><div style="font-size:2.5rem">🪙</div><div style="font-size:1.6rem;font-weight:800">'+(u?u.coins:0)+'</div><div style="font-size:0.85rem;opacity:0.8">سکه‌ها</div></div>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:10px">';
+  if(badges.length===0)html+='<p class="empty-state">نشانی نیست</p>';
+  else badges.forEach(function(b){html+='<div class="glass" style="padding:14px 20px;border-radius:50px;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(200,150,12,0.15),rgba(200,150,12,0.05))"><span style="font-size:1.5rem">🌟</span><div><div style="font-weight:700;font-size:0.9rem">'+b.name+'</div><small style="color:var(--text-sec)">'+formatDate(b.earnedAt)+'</small></div></div>'});
+  html+='</div>';openModal(html);
+}
+
+function modalStudentChat(){
+  var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});
+  if(!teacher){openModal('<p class="empty-state">معلمی نیست</p>');return}
+  var html='<h2 style="margin-bottom:14px">💬 چت</h2><div class="chat-container"><div class="chat-messages" id="stuChat"><div class="chat-message msg-received">سلام '+currentUser.username+'!</div></div><div class="chat-input"><input type="text" id="stuChatInp" placeholder="پیام..."><button onclick="sendStuMsg()">ارسال</button></div></div>';
+  openModal(html);
+}
+function sendStuMsg(){var m=document.getElementById('stuChatInp').value.trim();if(!m)return;var c=document.getElementById('stuChat');var d=document.createElement('div');d.className='chat-message msg-sent';d.textContent=m;c.appendChild(d);document.getElementById('stuChatInp').value='';c.scrollTop=c.scrollHeight;var chats=getChats();chats.push({id:uid(),sender:currentUser.id,recipient:'teacher',message:m,timestamp:now(),read:false});saveChats(chats)}
+
+function modalStudentFiles(){
+  var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});
+  var files=getFiles().filter(function(f){return f.owner===teacher?.id});
+  var html='<h2 style="margin-bottom:14px">📁 فایل‌ها</h2><div class="file-manager">';
+  if(files.length===0)html+='<p style="text-align:center;color:var(--text-sec)">فایلی نیست</p>';
+  else files.forEach(function(f){html+='<div class="file-item" onclick="dlStuFile(\''+f.id+'\')"><i>📁</i><div>'+f.name+'</div><small>'+formatDate(f.uploadedAt)+'</small></div>'});
+  html+='</div>';openModal(html);
+}
+function dlStuFile(id){var f=getFiles().find(function(x){return x.id===id});if(!f)return;var a=document.createElement('a');a.href=f.data;a.download=f.name;document.body.appendChild(a);a.click();document.body.removeChild(a);toast('دانلود شد','success')}
+
+function modalStudentPolls(){
+  var polls=getPolls().filter(function(p){return!p.responses[currentUser.id]});
+  var html='<h2 style="margin-bottom:14px">📊 نظرسنجی</h2><div id="stuPolls">';
+  if(polls.length===0)html+='<p style="text-align:center;color:var(--text-sec)">نظرسنجی فعالی نیست</p>';
+  else polls.forEach(function(p){html+='<div class="glass" style="padding:15px;margin:10px 0"><strong>'+p.title+'</strong><div style="margin-top:10px">';p.options.forEach(function(o,i){html+='<label style="display:block;margin:8px 0"><input type="radio" name="poll_'+p.id+'" value="'+i+'"> '+o.text+'</label>'});html+='</div><button class="btn btn-gold btn-sm" onclick="subStuPoll(\''+p.id+'\')">ثبت</button></div>'});
+  html+='</div>';openModal(html);
+}
+function subStuPoll(pid){var sel=document.querySelector('input[name="poll_'+pid+'"]:checked');if(!sel){toast('انتخاب کنید','error');return}var idx=parseInt(sel.value);var polls=getPolls();var pi=polls.findIndex(function(p){return p.id===pid});if(pi!==-1){polls[pi].options[idx].votes++;polls[pi].responses[currentUser.id]=idx;savePolls(polls);toast('ثبت شد','success');modalStudentPolls()}}
+
+function modalStudentChallenges(){
+  var chs=getChallenges();var comp=getCompletedChallenges();
+  var html='<h2 style="margin-bottom:14px">🎯 چالش‌ها</h2>';
+  if(chs.length===0)html+='<p style="text-align:center;color:var(--text-sec)">چالشی نیست</p>';
+  else chs.forEach(function(ch){var done=comp.indexOf(ch.id)!==-1;html+='<div class="glass" style="padding:15px;margin:10px 0"><strong>'+ch.title+'</strong><p>'+ch.description+'</p><div style="display:flex;justify-content:space-between"><span>امتیاز: '+ch.points+'</span>'+((done?'<span style="color:var(--success)">✅ انجام شده</span>':'<button class="btn btn-gold btn-sm" onclick="doCh(\''+ch.id+'\','+ch.points+')">انجام</button>'))+'</div></div>'});
+  openModal(html);
+}
+function doCh(id,pts){var comp=getCompletedChallenges();if(comp.indexOf(id)!==-1)return;comp.push(id);saveCompletedChallenges(comp);var users=getUsers();var ui=users.findIndex(function(u){return u.id===currentUser.id});if(ui!==-1){users[ui].coins=(users[ui].coins||0)+pts;saveUsers(users);currentUser=users[ui];LS.s('currentUser',users[ui]);var sc=document.getElementById('studentCoins');if(sc)sc.textContent=users[ui].coins||0}toast('انجام شد! '+pts+' سکه','success');modalStudentChallenges()}
+
+// ===== AI ASSISTANT WITH REAL API =====
+function modalAiAssistant(){
+  var html='<h2 style="margin-bottom:14px">🤖 دستیار هوشمند آکادمی طلایی</h2>';
+  html+='<div class="chat-container" style="height:450px">';
+  html+='<div class="chat-messages" id="aiChat">';
+  html+='<div class="chat-message msg-received">سلام '+currentUser.username+' عزیز! 👋<br>من دستیار هوشمند آکادمی طلایی هستم. هر سوال درسی، آموزشی یا راهنمایی که داری بپرس. من اینجا هستم تا کمکت کنم! 🌟</div>';
+  html+='</div>';
+  html+='<div class="chat-input"><input type="text" id="aiInp" placeholder="سوال خود را بنویسید..." onkeydown="if(event.key===\'Enter\')askAI()"><button onclick="askAI()" id="aiSendBtn">ارسال</button></div>';
+  html+='</div>';
+  html+='<div style="margin-top:10px;text-align:center;font-size:0.75rem;color:var(--text-sec)">🔒 مکالمات شما محرمانه است | قدرت گرفته از هوش مصنوعی</div>';
+  openModal(html);
+}
+
+function askAI(){
+  var inp=document.getElementById('aiInp');
+  var sendBtn=document.getElementById('aiSendBtn');
+  var q=inp.value.trim();
+  if(!q)return;
+  
+  var c=document.getElementById('aiChat');
+  
+  // Add user message
+  var ud=document.createElement('div');
+  ud.className='chat-message msg-sent';
+  ud.textContent=q;
+  c.appendChild(ud);
+  
+  inp.value='';
+  inp.disabled=true;
+  if(sendBtn)sendBtn.disabled=true;
+  c.scrollTop=c.scrollHeight;
+  
+  // Show typing indicator
+  var typingId='typing_'+Date.now();
+  var typingDiv=document.createElement('div');
+  typingDiv.className='chat-message msg-received';
+  typingDiv.id=typingId;
+  typingDiv.innerHTML='<div class="ai-typing"><span></span><span></span><span></span></div> در حال فکر کردن...';
+  c.appendChild(typingDiv);
+  c.scrollTop=c.scrollHeight;
+  
+  // Build context-aware system prompt
+  var systemPrompt='تو دستیار هوشمند آکادمی طلایی هستی. یک سامانه آموزش آنلاین فارسی‌زبان. ';
+  systemPrompt+='همیشه به زبان فارسی پاسخ بده. پاسخ‌هایت کوتاه، مفید و آموزشی باشند. ';
+  systemPrompt+='اگر سوال مربوط به درس یا آموزش است، توضیح واضح و ساده بده. ';
+  systemPrompt+='اگر سوال غیرمرتبط است، مؤدبانه بگو که فقط به سوالات آموزشی پاسخ می‌دهی. ';
+  systemPrompt+='نام دانش‌آموز: '+currentUser.username+'. ';
+  
+  // Get recent exam info for context
+  var myResults=getResults().filter(function(r){return r.studentId===currentUser.id});
+  if(myResults.length>0){
+    var lastResult=myResults[myResults.length-1];
+    var avgScore=myResults.reduce(function(s,r){return s+r.totalScore},0)/myResults.length;
+    systemPrompt+='آخرین نمره آزمون: '+lastResult.totalScore+' از '+lastResult.maxScore+'. میانگین نمرات: '+Math.round(avgScore)+'. ';
+  }
+  
+  // Call OpenRouter API
+  fetch(AI_API_URL,{
+    method:'POST',
+    headers:{
+      'Authorization':'Bearer '+AI_API_KEY,
+      'Content-Type':'application/json',
+      'HTTP-Referer':window.location.href,
+      'X-Title':'Golden Academy LMS'
+    },
+    body:JSON.stringify({
+      model:AI_MODEL,
+      messages:[
+        {role:'system',content:systemPrompt},
+        {role:'user',content:q}
+      ],
+      max_tokens:1024,
+      temperature:0.7
+    })
+  })
+  .then(function(response){
+    if(!response.ok)throw new Error('API Error: '+response.status);
+    return response.json();
+  })
+  .then(function(data){
+    var typingEl=document.getElementById(typingId);
+    if(typingEl)typingEl.remove();
+    
+    var reply='';
+    if(data.choices&&data.choices.length>0&&data.choices[0].message){
+      reply=data.choices[0].message.content;
+    }else{
+      reply='متأسفانه نتونستم پاسخ مناسبی پیدا کنم. لطفاً دوباره تلاش کنید. 🙏';
+    }
+    
+    var rd=document.createElement('div');
+    rd.className='chat-message msg-received';
+    rd.style.whiteSpace='pre-wrap';
+    rd.style.lineHeight='1.8';
+    rd.textContent=reply;
+    c.appendChild(rd);
+    c.scrollTop=c.scrollHeight;
+    
+    inp.disabled=false;
+    if(sendBtn)sendBtn.disabled=false;
+    inp.focus();
+  })
+  .catch(function(err){
+    console.error('AI Error:',err);
+    var typingEl=document.getElementById(typingId);
+    if(typingEl)typingEl.remove();
+    
+    var fallbackResponses=[
+      'متأسفانه در حال حاضر ارتباط با سرور هوشمند برقرار نیست. لطفاً چند لحظه دیگر دوباره تلاش کنید. 🔧',
+      'سرور هوش مصنوعی موقتاً در دسترس نیست. لطفاً بعداً دوباره امتحان کنید. ⏳',
+      'خطا در ارتباط با API. لطفاً اتصال اینترنت خود را بررسی کنید و دوباره تلاش نمایید. 🌐'
+    ];
+    
+    var rd=document.createElement('div');
+    rd.className='chat-message msg-received';
+    rd.textContent=fallbackResponses[Math.floor(Math.random()*fallbackResponses.length)];
+    c.appendChild(rd);
+    c.scrollTop=c.scrollHeight;
+    
+    inp.disabled=false;
+    if(sendBtn)sendBtn.disabled=false;
+    inp.focus();
+  });
+}
+
+function modalStudentCerts(){
+  var certs=getCertificates().filter(function(c){return c.studentId===currentUser.id});
+  var html='<h2 style="margin-bottom:14px">🎓 گواهینامه‌ها</h2>';
+  if(certs.length===0)html+='<p style="text-align:center;color:var(--text-sec)">ندارید</p>';
+  else certs.forEach(function(c){html+='<div class="glass" style="padding:15px;margin:10px 0"><strong>'+c.title+'</strong><p>'+c.description+'</p><div style="display:flex;justify-content:space-between"><span>'+formatDate(c.issuedAt)+'</span><button class="btn btn-info btn-sm" onclick="dlCert(\''+c.id+'\')">📥 دانلود</button></div></div>'});
+  openModal(html);
+}
+
+function modalGiveFeedback(){
+  var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});
+  if(!teacher){openModal('<p class="empty-state">معلمی نیست</p>');return}
+  var html='<h2 style="margin-bottom:14px">💬 بازخورد به معلم</h2>';
+  html+='<div class="form-group"><label>معلم: '+teacher.username+'</label></div>';
+  html+='<div class="form-group"><label>امتیاز (1-5)</label><input type="number" id="gfRate" min="1" max="5" value="5"></div>';
+  html+='<div class="form-group"><label>متن</label><textarea id="gfText" rows="4"></textarea></div>';
+  html+='<button class="btn btn-gold" onclick="subFb()">ارسال</button>';
+  var myFbs=getFeedbacks().filter(function(f){return f.from===currentUser.id&&f.to===teacher.id});
+  if(myFbs.length>0){html+='<h3 style="margin:20px 0 10px">بازخوردهای قبلی</h3>';myFbs.forEach(function(f){html+='<div class="feedback-item"><div>امتیاز: '+f.rating+'/5</div><div style="margin:8px 0">'+f.text+'</div><small>'+formatDate(f.timestamp)+'</small></div>'})}
+  openModal(html);
+}
+function subFb(){var r=parseInt(document.getElementById('gfRate').value);var t=document.getElementById('gfText').value.trim();var teacher=getUsers().find(function(u){return u.role==='teacher'&&u.teacherCode===currentUser.teacherCode});if(!teacher||!t||isNaN(r)){toast('پر کنید','error');return}var fb={id:uid(),from:currentUser.id,fromName:currentUser.username,to:teacher.id,toName:teacher.username,text:t,rating:r,timestamp:now()};var fbs=getFeedbacks();fbs.push(fb);saveFeedbacks(fbs);toast('ارسال شد 🙏','success');modalGiveFeedback()}
+
+// ===== STUDENT CLASSROOM =====
+function modalStudentClassroom(){
+  var html='<h2 style="margin-bottom:14px">📺 کلاس آنلاین</h2>';
+  html+='<div class="classroom-container"><div class="video-feed"><div style="text-align:center;color:var(--text-sec)"><div style="font-size:3rem">📹</div><div>کلاس آنلاین</div><div style="font-size:0.9rem;margin-top:10px">شما متصل هستید</div></div></div>';
+  html+='<div class="controls"><button class="control-btn">🎤</button><button class="control-btn">📷</button><button class="control-btn">💬</button><button class="control-btn" onclick="leaveClass()">🚪 خروج</button></div>';
+  html+='<div class="chat-container" style="height:150px;margin-top:10px"><div class="chat-messages" id="stuCrChat"><div class="chat-message msg-received">به کلاس خوش آمدید! 🌟</div></div><div class="chat-input"><input type="text" id="stuCrInp" placeholder="پیام..."><button onclick="sendStuCR()">ارسال</button></div></div></div>';
+  openModal(html);
+}
+function sendStuCR(){var m=document.getElementById('stuCrInp').value.trim();if(!m)return;var c=document.getElementById('stuCrChat');var d=document.createElement('div');d.className='chat-message msg-sent';d.textContent=m;c.appendChild(d);document.getElementById('stuCrInp').value='';c.scrollTop=c.scrollHeight}
+function leaveClass(){closeModal();toast('از کلاس خارج شدید','info')}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',function(){
+  loadTheme();
+  if(currentUser){navigate()}else{showAuthPage()}
+  if(getUsers().length===0){saveUsers([{id:uid(),username:'teacher1',password:'1234',role:'teacher',teacherCode:'GOLD01',createdAt:now(),coins:0,avatar:null,securityLevel:'premium',avgRating:0}]);toast('معلم پیش‌فرض: teacher1 / 1234','info')}
+});
+</script>
+</body>
+</html>
+
